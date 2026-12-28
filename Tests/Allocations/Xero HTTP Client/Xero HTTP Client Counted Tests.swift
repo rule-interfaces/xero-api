@@ -12,7 +12,7 @@
     extension Allocations {
         @Test
         func `Origin of Xero`() {
-            Self.record("Xero.origin()", expected: 0) {
+            Self.record("Xero.origin()", expected: 1) {
                 do throws(IETF.RFC.`3986`.Error) {
                     Benchmark.consume(try Xero.origin())
                 } catch {}

@@ -4,11 +4,14 @@ An unofficial interface for the Xero API. Not affiliated with or endorsed by Xer
 
 An unofficial Swift interface to the Xero API, generated from Xero's OpenAPI descriptions.
 
+Class: composition.
+
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/xero-api", branch: "main")`
+- `.product(name: "Xero", package: "xero-api")`
 - `.product(name: "Xero Accounting", package: "xero-api")`
 - `.product(name: "Xero Account Data", package: "xero-api")`
 - `.product(name: "Xero App Store", package: "xero-api")`
@@ -19,7 +22,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Xero Finance", package: "xero-api")`
 - `.product(name: "Xero Identity", package: "xero-api")`
 - `.product(name: "Xero Payroll AU", package: "xero-api")`
-- `.product(name: "Xero Payroll AU Timesheets", package: "xero-api")`
+- `.product(name: "Xero Payroll AU V2", package: "xero-api")`
 - `.product(name: "Xero Payroll NZ", package: "xero-api")`
 - `.product(name: "Xero Payroll UK", package: "xero-api")`
 - `.product(name: "Xero Projects", package: "xero-api")`
@@ -27,8 +30,33 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Xero HTTP Client", package: "xero-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Xero Test Support", package: "xero-api")`
 
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
+- `Xero` (library)
 - `Xero Accounting` (library)
 - `Xero Account Data` (library)
 - `Xero App Store` (library)
@@ -39,7 +67,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Xero Finance` (library)
 - `Xero Identity` (library)
 - `Xero Payroll AU` (library)
-- `Xero Payroll AU Timesheets` (library)
+- `Xero Payroll AU V2` (library)
 - `Xero Payroll NZ` (library)
 - `Xero Payroll UK` (library)
 - `Xero Projects` (library)
@@ -754,7 +782,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `get(timesheetId:)`: `GET /payroll.xro/1.0/Timesheets/{timesheetId}`
 - `update(timesheetId:_:_:)`: `POST /payroll.xro/1.0/Timesheets/{timesheetId}`
 
-### `XeroPayrollAUTimesheetsContracts.API.Timesheets`
+### `XeroPayrollAUV2Contracts.API.Timesheets`
 
 - `list(_:)`: `GET /payroll.xro/2.0/Timesheets`
 - `create(_:_:)`: `POST /payroll.xro/2.0/Timesheets`
@@ -763,7 +791,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `approve(timesheetId:_:)`: `POST /payroll.xro/2.0/Timesheets/{timesheetId}/Approve`
 - `revertToDraft(timesheetId:_:)`: `POST /payroll.xro/2.0/Timesheets/{timesheetId}/RevertToDraft`
 
-### `XeroPayrollAUTimesheetsContracts.API.Timesheets.Lines`
+### `XeroPayrollAUV2Contracts.API.Timesheets.Lines`
 
 - `create(timesheetId:_:_:)`: `POST /payroll.xro/2.0/Timesheets/{timesheetId}/Lines`
 - `update(timesheetId:timesheetLineId:_:_:)`: `PUT /payroll.xro/2.0/Timesheets/{timesheetId}/Lines/{timesheetLineId}`
@@ -1105,7 +1133,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Xero.Finance.API.Laws.reads(_:)`
 - `Xero.Identity.API.Laws.reads(_:)`
 - `Xero.Payroll.AU.API.Laws.reads(_:)`
-- `Xero.Payroll.AU.Timesheets.API.Laws.reads(_:)`
+- `Xero.Payroll.AU.V2.API.Laws.reads(_:)`
 - `Xero.Payroll.NZ.API.Laws.reads(_:)`
 - `Xero.Payroll.UK.API.Laws.reads(_:)`
 - `Xero.Projects.API.Laws.reads(_:)`
