@@ -1,0 +1,123 @@
+{
+  "calls": {
+    "GET /account-balances": "accountBalances.list",
+    "GET /account-movements": "accountMovements.list",
+    "GET /account-transactions": "accountTransactions.list"
+  },
+  "cases": {
+    "Xero.Account.Data.API.AccountBalances.Request.ListQuery.AccountingBasis": {
+      "ACCRUAL": "accrual",
+      "CASH": "cash"
+    },
+    "Xero.Account.Data.API.AccountBalances.Request.ListQuery.Class": {
+      "ASSET": "asset",
+      "EQUITY": "equity",
+      "EXPENSE": "expense",
+      "LIABILITY": "liability",
+      "REVENUE": "revenue"
+    },
+    "Xero.Account.Data.API.AccountBalances.Request.ListQuery.ComparisonPeriodSize": {
+      "DAY": "day",
+      "MONTH": "month",
+      "QUARTER": "quarter",
+      "WEEK": "week",
+      "YEAR": "year"
+    },
+    "Xero.Account.Data.API.AccountMovements.Request.ListQuery.AccountingBasis": {
+      "ACCRUAL": "accrual",
+      "CASH": "cash"
+    },
+    "Xero.Account.Data.API.AccountMovements.Request.ListQuery.Class": {
+      "ASSET": "asset",
+      "EQUITY": "equity",
+      "EXPENSE": "expense",
+      "LIABILITY": "liability",
+      "REVENUE": "revenue"
+    },
+    "Xero.Account.Data.API.AccountMovements.Request.ListQuery.ComparisonPeriodSize": {
+      "DAY": "day",
+      "MONTH": "month",
+      "QUARTER": "quarter",
+      "WEEK": "week",
+      "YEAR": "year"
+    },
+    "Xero.Account.Data.API.AccountTransactions.Request.ListQuery.AccountingBasis": {
+      "ACCRUAL": "accrual",
+      "CASH": "cash"
+    },
+    "Xero.Account.Data.API.AccountTransactions.Request.ListQuery.Class": {
+      "ASSET": "asset",
+      "EQUITY": "equity",
+      "EXPENSE": "expense",
+      "LIABILITY": "liability",
+      "REVENUE": "revenue"
+    },
+    "Xero.Account.Data.Account.Class": {
+      "ASSET": "asset",
+      "EQUITY": "equity",
+      "EXPENSE": "expense",
+      "LIABILITY": "liability",
+      "REVENUE": "revenue"
+    },
+    "Xero.Account.Data.Account.Status": {
+      "ACTIVE": "active",
+      "ARCHIVED": "archived",
+      "DELETED": "deleted"
+    },
+    "Xero.Account.Data.LedgerDecimal.TypeValue": {
+      "CREDIT": "credit",
+      "DEBIT": "debit"
+    },
+    "Xero.Account.Data.TransactionAccount.Class": {
+      "ASSET": "asset",
+      "EQUITY": "equity",
+      "EXPENSE": "expense",
+      "LIABILITY": "liability",
+      "REVENUE": "revenue"
+    },
+    "Xero.Account.Data.TransactionAccount.Status": {
+      "ACTIVE": "active",
+      "ARCHIVED": "archived",
+      "DELETED": "deleted"
+    }
+  },
+  "nested": [
+    "Xero.Account.Data.API.AccountBalances.Request.ListQuery",
+    "Xero.Account.Data.API.AccountBalances.Request.ListQuery.AccountingBasis",
+    "Xero.Account.Data.API.AccountBalances.Request.ListQuery.Class",
+    "Xero.Account.Data.API.AccountBalances.Request.ListQuery.ComparisonPeriodSize",
+    "Xero.Account.Data.API.AccountMovements.Request.ListQuery",
+    "Xero.Account.Data.API.AccountMovements.Request.ListQuery.AccountingBasis",
+    "Xero.Account.Data.API.AccountMovements.Request.ListQuery.Class",
+    "Xero.Account.Data.API.AccountMovements.Request.ListQuery.ComparisonPeriodSize",
+    "Xero.Account.Data.API.AccountTransactions.Request.ListQuery",
+    "Xero.Account.Data.API.AccountTransactions.Request.ListQuery.AccountingBasis",
+    "Xero.Account.Data.API.AccountTransactions.Request.ListQuery.Class",
+    "Xero.Account.Data.Account.Class",
+    "Xero.Account.Data.Account.Status",
+    "Xero.Account.Data.AccountTransactionsResponse.Pagination",
+    "Xero.Account.Data.LedgerDecimal.TypeValue",
+    "Xero.Account.Data.TransactionAccount.Class",
+    "Xero.Account.Data.TransactionAccount.Status"
+  ],
+  "operations": {
+    "GET /account-balances": "accountBalances.list(_:)",
+    "GET /account-movements": "accountMovements.list(_:)",
+    "GET /account-transactions": "accountTransactions.list(_:)"
+  },
+  "types": {
+    "Account": "Account",
+    "AccountBalance": "AccountBalance",
+    "AccountBalancesResponse": "AccountBalancesResponse",
+    "AccountMovement": "AccountMovement",
+    "AccountMovementsResponse": "AccountMovementsResponse",
+    "AccountTransactionLine": "AccountTransactionLine",
+    "AccountTransactionsResponse": "AccountTransactionsResponse",
+    "AccountingDateRange": "AccountingDateRange",
+    "LedgerDecimal": "LedgerDecimal",
+    "LineSource": "LineSource",
+    "LineTaxRate": "LineTaxRate",
+    "TrackingItemDetails": "TrackingItemDetails",
+    "TransactionAccount": "TransactionAccount"
+  }
+}

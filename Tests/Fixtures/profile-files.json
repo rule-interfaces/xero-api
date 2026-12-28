@@ -1,0 +1,28 @@
+{
+  "namespace": "Xero.Files",
+  "module": "Xero Files",
+  "operations": {
+    "GET /Files": "list",
+    "PUT /Files/{FileId}": "update",
+    "DELETE /Files/{FileId}": "delete",
+    "GET /Files/{FileId}/Associations": "list",
+    "POST /Files/{FileId}/Associations": "create",
+    "DELETE /Files/{FileId}/Associations/{ObjectId}": "delete",
+    "GET /Folders": "list",
+    "POST /Folders": "create",
+    "PUT /Folders/{FolderId}": "update",
+    "DELETE /Folders/{FolderId}": "delete",
+    "POST /Files/{FolderId}": "create"
+  },
+  "omitted": [
+    "Xero-Tenant-Id",
+    "xero-tenant-id"
+  ],
+  "steps": {
+    "/Files/{FileId}": "file",
+    "/Files/{FolderId}": "folderFiles",
+    "/Files/{FileId}/Associations/{ObjectId}": "object",
+    "/Associations/{ObjectId}": "object",
+    "/Folders/{FolderId}": "folder"
+  }
+}

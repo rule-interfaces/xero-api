@@ -1,0 +1,58 @@
+{
+  "calls": {
+    "GET /subscriptions/{subscriptionId}": "subscription(_:).get",
+    "GET /subscriptions/{subscriptionId}/usage-records": "subscription(_:).usageRecords.list",
+    "POST /subscriptions/{subscriptionId}/items/{subscriptionItemId}/usage-records": "subscription(_:).subscriptionItem(_:).usageRecords.create",
+    "PUT /subscriptions/{subscriptionId}/items/{subscriptionItemId}/usage-records/{usageRecordId}": "subscription(_:).subscriptionItem(_:).usageRecord(_:).replace"
+  },
+  "cases": {
+    "Xero.App.Store.Plan.Status": {
+      "ACTIVE": "active",
+      "CANCELED": "canceled",
+      "PENDING_ACTIVATION": "pendingActivation"
+    },
+    "Xero.App.Store.Product.TypeValue": {
+      "FIXED": "fixed",
+      "METERED": "metered",
+      "PER_SEAT": "perSeat",
+      "SIMPLE": "simple"
+    },
+    "Xero.App.Store.Subscription.Status": {
+      "ACTIVE": "active",
+      "CANCELED": "canceled",
+      "PAST_DUE": "pastDue"
+    },
+    "Xero.App.Store.SubscriptionItem.Status": {
+      "ACTIVE": "active",
+      "CANCELED": "canceled",
+      "PENDING_ACTIVATION": "pendingActivation"
+    }
+  },
+  "nested": [
+    "Xero.App.Store.API.Subscriptions.Items.UsageRecords.Request.Create",
+    "Xero.App.Store.API.Subscriptions.Items.UsageRecords.Request.CreateHeaders",
+    "Xero.App.Store.API.Subscriptions.Items.UsageRecords.Request.CreateHeaders.Values",
+    "Xero.App.Store.API.Subscriptions.Items.UsageRecords.Request.Replace",
+    "Xero.App.Store.API.Subscriptions.Items.UsageRecords.Request.ReplaceHeaders",
+    "Xero.App.Store.API.Subscriptions.Items.UsageRecords.Request.ReplaceHeaders.Values",
+    "Xero.App.Store.Plan.Status",
+    "Xero.App.Store.Product.TypeValue",
+    "Xero.App.Store.Subscription.Status",
+    "Xero.App.Store.SubscriptionItem.Status"
+  ],
+  "operations": {
+    "GET /subscriptions/{subscriptionId}": "subscriptions.get(subscriptionId:)",
+    "GET /subscriptions/{subscriptionId}/usage-records": "subscriptions.usageRecords.list(subscriptionId:)",
+    "POST /subscriptions/{subscriptionId}/items/{subscriptionItemId}/usage-records": "subscriptions.items.usageRecords.create(subscriptionId:subscriptionItemId:_:_:)",
+    "PUT /subscriptions/{subscriptionId}/items/{subscriptionItemId}/usage-records/{usageRecordId}": "subscriptions.items.usageRecords.replace(subscriptionId:subscriptionItemId:usageRecordId:_:_:)"
+  },
+  "types": {
+    "Plan": "Plan",
+    "Price": "Price",
+    "Product": "Product",
+    "Subscription": "Subscription",
+    "SubscriptionItem": "SubscriptionItem",
+    "UsageRecord": "UsageRecord",
+    "UsageRecordsList": "UsageRecordsList"
+  }
+}

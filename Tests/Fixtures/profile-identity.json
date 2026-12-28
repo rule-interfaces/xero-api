@@ -1,0 +1,11 @@
+{
+  "namespace": "Xero.Identity",
+  "module": "Xero Identity",
+  "operations": {
+    "GET /Connections": "list",
+    "DELETE /Connections/{id}": "delete"
+  },
+  "steps": {
+    "/Connections/{id}": "connection"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "calls": {
+    "DELETE /Connections/{id}": "connection(_:).delete",
+    "GET /Connections": "connections.list"
+  },
+  "nested": [
+    "Xero.Identity.API.Connections.Request.ListQuery"
+  ],
+  "operations": {
+    "DELETE /Connections/{id}": "connections.delete(id:)",
+    "GET /Connections": "connections.list(_:)"
+  },
+  "types": {
+    "Connection": "Connection"
+  }
+}

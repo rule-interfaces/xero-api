@@ -1,0 +1,19 @@
+{
+  "namespace": "Xero.Bank.Feeds",
+  "module": "Xero Bank Feeds",
+  "operations": {
+    "GET /FeedConnections": "list",
+    "POST /FeedConnections": "create",
+    "POST /FeedConnections/DeleteRequests": "delete",
+    "GET /Statements": "list",
+    "POST /Statements": "create"
+  },
+  "omitted": [
+    "Xero-Tenant-Id",
+    "xero-tenant-id"
+  ],
+  "steps": {
+    "/FeedConnections/{id}": "feedConnection",
+    "/Statements/{statementId}": "statement"
+  }
+}

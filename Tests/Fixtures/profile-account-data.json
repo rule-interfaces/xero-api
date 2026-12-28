@@ -1,0 +1,13 @@
+{
+  "namespace": "Xero.Account.Data",
+  "module": "Xero Account Data",
+  "operations": {
+    "GET /account-balances": "list",
+    "GET /account-movements": "list",
+    "GET /account-transactions": "list"
+  },
+  "omitted": [
+    "Xero-Tenant-Id",
+    "xero-tenant-id"
+  ]
+}

@@ -1,0 +1,37 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_9562
+public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
+
+extension Xero.Finance {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PnlAccount: Hashable, Sendable, JSON.Coded {
+        @Named("accountID")
+        public var accountId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        @Named("accountType")
+        public var accountType: String?
+        public var code: String?
+        public var name: String?
+        @Named("reportingCode")
+        public var reportingCode: String?
+        public var total: Double?
+
+        public init(
+            accountId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            accountType: String? = nil,
+            code: String? = nil,
+            name: String? = nil,
+            reportingCode: String? = nil,
+            total: Double? = nil
+        ) {
+            self.accountId = accountId
+            self.accountType = accountType
+            self.code = code
+            self.name = name
+            self.reportingCode = reportingCode
+            self.total = total
+        }
+    }
+}

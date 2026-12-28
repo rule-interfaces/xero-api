@@ -1,0 +1,27 @@
+{
+  "namespace": "Xero.Projects",
+  "module": "Xero Projects",
+  "operations": {
+    "GET /Projects": "list",
+    "POST /Projects": "create",
+    "PUT /Projects/{projectId}": "update",
+    "GET /ProjectsUsers": "list",
+    "GET /Projects/{projectId}/Tasks": "list",
+    "POST /Projects/{projectId}/Tasks": "create",
+    "PUT /Projects/{projectId}/Tasks/{taskId}": "update",
+    "DELETE /Projects/{projectId}/Tasks/{taskId}": "delete",
+    "GET /Projects/{projectId}/Time": "list",
+    "POST /Projects/{projectId}/Time": "create",
+    "PUT /Projects/{projectId}/Time/{timeEntryId}": "update",
+    "DELETE /Projects/{projectId}/Time/{timeEntryId}": "delete"
+  },
+  "omitted": [
+    "Xero-Tenant-Id",
+    "xero-tenant-id"
+  ],
+  "steps": {
+    "/Projects/{projectId}": "project",
+    "/Projects/{projectId}/Tasks/{taskId}": "task",
+    "/Projects/{projectId}/Time/{timeEntryId}": "timeEntry"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "calls": {
+    "DELETE /Timesheets/{TimesheetID}": "timesheet(_:).delete",
+    "DELETE /Timesheets/{TimesheetID}/Lines/{TimesheetLineID}": "timesheet(_:).timesheetLine(_:).delete",
+    "GET /Timesheets": "timesheets.list",
+    "GET /Timesheets/{TimesheetID}": "timesheet(_:).get",
+    "POST /Timesheets": "timesheets.create",
+    "POST /Timesheets/{TimesheetID}/Approve": "timesheet(_:).approve",
+    "POST /Timesheets/{TimesheetID}/Lines": "timesheet(_:).lines.create",
+    "POST /Timesheets/{TimesheetID}/RevertToDraft": "timesheet(_:).revertToDraft",
+    "PUT /Timesheets/{TimesheetID}/Lines/{TimesheetLineID}": "timesheet(_:).timesheetLine(_:).update"
+  },
+  "cases": {
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.Create.Status": {
+      "Approved": "approved",
+      "Completed": "completed",
+      "Draft": "draft"
+    },
+    "Xero.Payroll.AU.V2.Timesheet.Status": {
+      "Approved": "approved",
+      "Completed": "completed",
+      "Draft": "draft"
+    }
+  },
+  "nested": [
+    "Xero.Payroll.AU.V2.API.Timesheets.Lines.Request.Create",
+    "Xero.Payroll.AU.V2.API.Timesheets.Lines.Request.CreateHeaders",
+    "Xero.Payroll.AU.V2.API.Timesheets.Lines.Request.CreateHeaders.Values",
+    "Xero.Payroll.AU.V2.API.Timesheets.Lines.Request.Update",
+    "Xero.Payroll.AU.V2.API.Timesheets.Lines.Request.UpdateHeaders",
+    "Xero.Payroll.AU.V2.API.Timesheets.Lines.Request.UpdateHeaders.Values",
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.ApproveHeaders",
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.ApproveHeaders.Values",
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.Create",
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.Create.Status",
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.CreateHeaders",
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.CreateHeaders.Values",
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.ListQuery",
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.RevertToDraftHeaders",
+    "Xero.Payroll.AU.V2.API.Timesheets.Request.RevertToDraftHeaders.Values",
+    "Xero.Payroll.AU.V2.Timesheet.Status"
+  ],
+  "operations": {
+    "DELETE /Timesheets/{TimesheetID}": "timesheets.delete(timesheetId:)",
+    "DELETE /Timesheets/{TimesheetID}/Lines/{TimesheetLineID}": "timesheets.lines.delete(timesheetId:timesheetLineId:)",
+    "GET /Timesheets": "timesheets.list(_:)",
+    "GET /Timesheets/{TimesheetID}": "timesheets.get(timesheetId:)",
+    "POST /Timesheets": "timesheets.create(_:_:)",
+    "POST /Timesheets/{TimesheetID}/Approve": "timesheets.approve(timesheetId:_:)",
+    "POST /Timesheets/{TimesheetID}/Lines": "timesheets.lines.create(timesheetId:_:_:)",
+    "POST /Timesheets/{TimesheetID}/RevertToDraft": "timesheets.revertToDraft(timesheetId:_:)",
+    "PUT /Timesheets/{TimesheetID}/Lines/{TimesheetLineID}": "timesheets.lines.update(timesheetId:timesheetLineId:_:_:)"
+  },
+  "types": {
+    "InvalidField": "InvalidField",
+    "Pagination": "Pagination",
+    "Problem": "Problem",
+    "Timesheet": "Timesheet",
+    "TimesheetLine": "TimesheetLine",
+    "TimesheetLineObject": "TimesheetLineObject",
+    "TimesheetObject": "TimesheetObject",
+    "Timesheets": "Timesheets"
+  }
+}

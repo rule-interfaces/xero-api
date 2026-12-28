@@ -1,0 +1,91 @@
+{
+  "calls": {
+    "GET /FeedConnections": "feedConnections.list",
+    "GET /FeedConnections/{id}": "feedConnection(_:).get",
+    "POST /FeedConnections/DeleteRequests": "feedConnections.deleteRequests.delete",
+    "POST /FeedConnections/ExistingAccount": "feedConnections.existingAccount.create",
+    "POST /FeedConnections/NewAccount": "feedConnections.newAccount.create"
+  },
+  "cases": {
+    "Xero.Bank.Feeds.V2.BulkFeedConnectionResult.Status": {
+      "PARTIAL_FAILURE": "partialFailure",
+      "REJECTED": "rejected",
+      "SUCCESS": "success"
+    },
+    "Xero.Bank.Feeds.V2.ExistingAccountFeedConnection.AccountType": {
+      "BANK": "bank",
+      "CREDITCARD": "creditcard"
+    },
+    "Xero.Bank.Feeds.V2.FeedConnection.AccountType": {
+      "BANK": "bank",
+      "CREDITCARD": "creditcard"
+    },
+    "Xero.Bank.Feeds.V2.ItemError.Subtype": {
+      "check-accounts-or-prompt-user-retry": "checkAccountsOrPromptUserRetry",
+      "connection-existence-not-confirmed": "connectionExistenceNotConfirmed",
+      "connection-exists-without-feed-connection": "connectionExistsWithoutFeedConnection",
+      "connection-phase-failed": "connectionPhaseFailed",
+      "deletion-phase-failed": "deletionPhaseFailed",
+      "deletion-phase-not-confirmed": "deletionPhaseNotConfirmed",
+      "feed-connection-existence-not-confirmed-can-check-or-retry": "feedConnectionExistenceNotConfirmedCanCheckOrRetry"
+    },
+    "Xero.Bank.Feeds.V2.ItemError.TypeValue": {
+      "account-name-already-exists": "accountNameAlreadyExists",
+      "account-not-valid": "accountNotValid",
+      "bank-feed-not-found": "bankFeedNotFound",
+      "feed-already-connected-in-current-organisation": "feedAlreadyConnectedInCurrentOrganisation",
+      "feed-not-found-or-already-deleted": "feedNotFoundOrAlreadyDeleted",
+      "internal-error": "internalError",
+      "invalid-account-token": "invalidAccountToken",
+      "invalid-application": "invalidApplication",
+      "invalid-country-specified": "invalidCountrySpecified",
+      "invalid-feed-connection-for-organisation": "invalidFeedConnectionForOrganisation",
+      "invalid-organisation-bank-feeds": "invalidOrganisationBankFeeds",
+      "invalid-organisation-multi-currency": "invalidOrganisationMultiCurrency",
+      "invalid-request": "invalidRequest",
+      "invalid-user-role": "invalidUserRole",
+      "missing-identifying-fields": "missingIdentifyingFields",
+      "partial-failure-connection-creation": "partialFailureConnectionCreation",
+      "partial-failure-connection-deletion": "partialFailureConnectionDeletion",
+      "partial-failure-new-account-creation": "partialFailureNewAccountCreation",
+      "partial-failure-new-account-existence-not-confirmed": "partialFailureNewAccountExistenceNotConfirmed",
+      "partial-failure-previous-connection-deletion": "partialFailurePreviousConnectionDeletion",
+      "suspended-or-terminated-application": "suspendedOrTerminatedApplication",
+      "too-many-requests": "tooManyRequests"
+    },
+    "Xero.Bank.Feeds.V2.NewAccountFeedConnection.AccountType": {
+      "BANK": "bank",
+      "CREDITCARD": "creditcard"
+    }
+  },
+  "nested": [
+    "Xero.Bank.Feeds.V2.API.FeedConnections.DeleteRequests.Request.Delete",
+    "Xero.Bank.Feeds.V2.API.FeedConnections.ExistingAccount.Request.Create",
+    "Xero.Bank.Feeds.V2.API.FeedConnections.NewAccount.Request.Create",
+    "Xero.Bank.Feeds.V2.API.FeedConnections.Request.ListQuery",
+    "Xero.Bank.Feeds.V2.BulkFeedConnectionResult.Status",
+    "Xero.Bank.Feeds.V2.ExistingAccountFeedConnection.AccountType",
+    "Xero.Bank.Feeds.V2.FeedConnection.AccountType",
+    "Xero.Bank.Feeds.V2.ItemError.Subtype",
+    "Xero.Bank.Feeds.V2.ItemError.TypeValue",
+    "Xero.Bank.Feeds.V2.NewAccountFeedConnection.AccountType"
+  ],
+  "operations": {
+    "GET /FeedConnections": "feedConnections.list(_:)",
+    "GET /FeedConnections/{id}": "feedConnections.get(id:)",
+    "POST /FeedConnections/DeleteRequests": "feedConnections.deleteRequests.delete(_:)",
+    "POST /FeedConnections/ExistingAccount": "feedConnections.existingAccount.create(_:)",
+    "POST /FeedConnections/NewAccount": "feedConnections.newAccount.create(_:)"
+  },
+  "types": {
+    "BulkFeedConnectionResponse": "BulkFeedConnectionResponse",
+    "BulkFeedConnectionResult": "BulkFeedConnectionResult",
+    "ExistingAccountFeedConnection": "ExistingAccountFeedConnection",
+    "FeedConnection": "FeedConnection",
+    "FeedConnectionToDelete": "FeedConnectionToDelete",
+    "ItemError": "ItemError",
+    "NewAccountFeedConnection": "NewAccountFeedConnection",
+    "PagedFeedConnections": "PagedFeedConnections",
+    "Pagination": "Pagination"
+  }
+}

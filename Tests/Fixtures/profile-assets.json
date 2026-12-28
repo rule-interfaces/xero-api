@@ -1,0 +1,17 @@
+{
+  "namespace": "Xero.Assets",
+  "module": "Xero Assets",
+  "operations": {
+    "GET /Assets": "list",
+    "POST /Assets": "create",
+    "GET /AssetTypes": "list",
+    "POST /AssetTypes": "create"
+  },
+  "omitted": [
+    "Xero-Tenant-Id",
+    "xero-tenant-id"
+  ],
+  "steps": {
+    "/Assets/{id}": "asset"
+  }
+}

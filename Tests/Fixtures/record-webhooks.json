@@ -1,0 +1,152 @@
+{
+  "calls": {},
+  "cases": {
+    "Xero.Webhooks.CreditNoteEventItem.Data.Status": {
+      "string(AUTHORISED)": "authorised",
+      "string(DELETED)": "deleted",
+      "string(DRAFT)": "draft",
+      "string(PAID)": "paid",
+      "string(SUBMITTED)": "submitted",
+      "string(VOIDED)": "voided"
+    },
+    "Xero.Webhooks.CreditNoteEventItem.Data.TypeValue": {
+      "string(ACCPAYCREDIT)": "accpaycredit",
+      "string(ACCRECCREDIT)": "accreccredit"
+    },
+    "Xero.Webhooks.CreditNoteEventItem.EventCategory": {
+      "CREDITNOTE": "creditnote"
+    },
+    "Xero.Webhooks.CreditNoteEventItem.EventType": {
+      "string(CREATE)": "create",
+      "string(UPDATE)": "update"
+    },
+    "Xero.Webhooks.CreditNoteEventItem.TenantType": {
+      "string(APPLICATION)": "application",
+      "string(ORGANISATION)": "organisation"
+    },
+    "Xero.Webhooks.OverpaymentEventItem.Data.Status": {
+      "string(AUTHORISED)": "authorised",
+      "string(PAID)": "paid",
+      "string(VOIDED)": "voided"
+    },
+    "Xero.Webhooks.OverpaymentEventItem.Data.TypeValue": {
+      "string(RECEIVE-OVERPAYMENT)": "receiveOverpayment",
+      "string(SPEND-OVERPAYMENT)": "spendOverpayment"
+    },
+    "Xero.Webhooks.OverpaymentEventItem.EventCategory": {
+      "OVERPAYMENT": "overpayment"
+    },
+    "Xero.Webhooks.OverpaymentEventItem.EventType": {
+      "string(CREATE)": "create",
+      "string(UPDATE)": "update"
+    },
+    "Xero.Webhooks.OverpaymentEventItem.TenantType": {
+      "string(APPLICATION)": "application",
+      "string(ORGANISATION)": "organisation"
+    },
+    "Xero.Webhooks.PaymentEventItem.Data.PaymentType": {
+      "string(ACCPAYPAYMENT)": "accpaypayment",
+      "string(ACCRECPAYMENT)": "accrecpayment",
+      "string(APCREDITPAYMENT)": "apcreditpayment",
+      "string(APOVERPAYMENTPAYMENT)": "apoverpaymentpayment",
+      "string(APPREPAYMENTPAYMENT)": "apprepaymentpayment",
+      "string(ARCREDITPAYMENT)": "arcreditpayment",
+      "string(AROVERPAYMENTPAYMENT)": "aroverpaymentpayment",
+      "string(ARPREPAYMENTPAYMENT)": "arprepaymentpayment"
+    },
+    "Xero.Webhooks.PaymentEventItem.Data.Status": {
+      "string(AUTHORISED)": "authorised",
+      "string(DELETED)": "deleted"
+    },
+    "Xero.Webhooks.PaymentEventItem.EventCategory": {
+      "PAYMENT": "payment"
+    },
+    "Xero.Webhooks.PaymentEventItem.EventType": {
+      "string(CREATE)": "create",
+      "string(UPDATE)": "update"
+    },
+    "Xero.Webhooks.PaymentEventItem.TenantType": {
+      "string(APPLICATION)": "application",
+      "string(ORGANISATION)": "organisation"
+    },
+    "Xero.Webhooks.PrepaymentEventItem.Data.Status": {
+      "string(AUTHORISED)": "authorised",
+      "string(PAID)": "paid",
+      "string(VOIDED)": "voided"
+    },
+    "Xero.Webhooks.PrepaymentEventItem.Data.TypeValue": {
+      "string(RECEIVE-PREPAYMENT)": "receivePrepayment",
+      "string(SPEND-PREPAYMENT)": "spendPrepayment"
+    },
+    "Xero.Webhooks.PrepaymentEventItem.EventCategory": {
+      "PREPAYMENT": "prepayment"
+    },
+    "Xero.Webhooks.PrepaymentEventItem.EventType": {
+      "string(CREATE)": "create",
+      "string(UPDATE)": "update"
+    },
+    "Xero.Webhooks.PrepaymentEventItem.TenantType": {
+      "string(APPLICATION)": "application",
+      "string(ORGANISATION)": "organisation"
+    },
+    "Xero.Webhooks.WebhookEventItem.EventCategory": {
+      "string(CONTACT)": "contact",
+      "string(CREDITNOTE)": "creditnote",
+      "string(INVOICE)": "invoice",
+      "string(OVERPAYMENT)": "overpayment",
+      "string(PAYMENT)": "payment",
+      "string(PREPAYMENT)": "prepayment",
+      "string(SUBSCRIPTION)": "subscription"
+    },
+    "Xero.Webhooks.WebhookEventItem.EventType": {
+      "string(CREATE)": "create",
+      "string(UPDATE)": "update"
+    },
+    "Xero.Webhooks.WebhookEventItem.TenantType": {
+      "string(APPLICATION)": "application",
+      "string(ORGANISATION)": "organisation"
+    }
+  },
+  "nested": [
+    "Xero.Webhooks.CreditNoteEventItem.Data",
+    "Xero.Webhooks.CreditNoteEventItem.Data.Status",
+    "Xero.Webhooks.CreditNoteEventItem.Data.TypeValue",
+    "Xero.Webhooks.CreditNoteEventItem.EventCategory",
+    "Xero.Webhooks.CreditNoteEventItem.EventType",
+    "Xero.Webhooks.CreditNoteEventItem.TenantType",
+    "Xero.Webhooks.OverpaymentEventItem.Data",
+    "Xero.Webhooks.OverpaymentEventItem.Data.Status",
+    "Xero.Webhooks.OverpaymentEventItem.Data.TypeValue",
+    "Xero.Webhooks.OverpaymentEventItem.EventCategory",
+    "Xero.Webhooks.OverpaymentEventItem.EventType",
+    "Xero.Webhooks.OverpaymentEventItem.TenantType",
+    "Xero.Webhooks.PaymentEventItem.Data",
+    "Xero.Webhooks.PaymentEventItem.Data.PaymentType",
+    "Xero.Webhooks.PaymentEventItem.Data.Status",
+    "Xero.Webhooks.PaymentEventItem.EventCategory",
+    "Xero.Webhooks.PaymentEventItem.EventType",
+    "Xero.Webhooks.PaymentEventItem.TenantType",
+    "Xero.Webhooks.PrepaymentEventItem.Data",
+    "Xero.Webhooks.PrepaymentEventItem.Data.Status",
+    "Xero.Webhooks.PrepaymentEventItem.Data.TypeValue",
+    "Xero.Webhooks.PrepaymentEventItem.EventCategory",
+    "Xero.Webhooks.PrepaymentEventItem.EventType",
+    "Xero.Webhooks.PrepaymentEventItem.TenantType",
+    "Xero.Webhooks.WebhookEventItem.EventCategory",
+    "Xero.Webhooks.WebhookEventItem.EventType",
+    "Xero.Webhooks.WebhookEventItem.TenantType"
+  ],
+  "operations": {},
+  "types": {
+    "CreditNoteEventItem": "CreditNoteEventItem",
+    "CreditNoteWebhookEvent": "CreditNoteWebhookEvent",
+    "OverpaymentEventItem": "OverpaymentEventItem",
+    "OverpaymentWebhookEvent": "OverpaymentWebhookEvent",
+    "PaymentEventItem": "PaymentEventItem",
+    "PaymentWebhookEvent": "PaymentWebhookEvent",
+    "PrepaymentEventItem": "PrepaymentEventItem",
+    "PrepaymentWebhookEvent": "PrepaymentWebhookEvent",
+    "WebhookEvent": "WebhookEvent",
+    "WebhookEventItem": "WebhookEventItem"
+  }
+}

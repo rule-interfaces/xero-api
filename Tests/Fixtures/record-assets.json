@@ -1,0 +1,91 @@
+{
+  "calls": {
+    "GET /AssetTypes": "assetTypes.list",
+    "GET /Assets": "assets.list",
+    "GET /Assets/{id}": "asset(_:).get",
+    "GET /Settings": "settings.get",
+    "POST /AssetTypes": "assetTypes.create",
+    "POST /Assets": "assets.create"
+  },
+  "cases": {
+    "Xero.Assets.API.Assets.Request.Create.AssetStatus": {
+      "Disposed": "disposed",
+      "Draft": "draft",
+      "Registered": "registered"
+    },
+    "Xero.Assets.API.Assets.Request.ListQuery.OrderBy": {
+      "AssetName": "assetName",
+      "AssetNumber": "assetNumber",
+      "AssetType": "assetType",
+      "DisposalDate": "disposalDate",
+      "DisposalPrice": "disposalPrice",
+      "PurchaseDate": "purchaseDate",
+      "PurchasePrice": "purchasePrice"
+    },
+    "Xero.Assets.API.Assets.Request.ListQuery.SortDirection": {
+      "asc": "asc",
+      "desc": "desc"
+    },
+    "Xero.Assets.API.Assets.Request.ListQuery.Status": {
+      "DISPOSED": "disposed",
+      "DRAFT": "draft",
+      "REGISTERED": "registered"
+    },
+    "Xero.Assets.Asset.AssetStatus": {
+      "Disposed": "disposed",
+      "Draft": "draft",
+      "Registered": "registered"
+    },
+    "Xero.Assets.BookDepreciationSetting.AveragingMethod": {
+      "ActualDays": "actualDays",
+      "FullMonth": "fullMonth"
+    },
+    "Xero.Assets.BookDepreciationSetting.DepreciationCalculationMethod": {
+      "Life": "life",
+      "None": "none",
+      "Rate": "rate"
+    },
+    "Xero.Assets.BookDepreciationSetting.DepreciationMethod": {
+      "DiminishingValue100": "diminishingValue100",
+      "DiminishingValue150": "diminishingValue150",
+      "DiminishingValue200": "diminishingValue200",
+      "FullDepreciation": "fullDepreciation",
+      "NoDepreciation": "noDepreciation",
+      "StraightLine": "straightLine"
+    }
+  },
+  "nested": [
+    "Xero.Assets.API.AssetTypes.Request.Create",
+    "Xero.Assets.API.AssetTypes.Request.CreateHeaders",
+    "Xero.Assets.API.AssetTypes.Request.CreateHeaders.Values",
+    "Xero.Assets.API.Assets.Request.Create",
+    "Xero.Assets.API.Assets.Request.Create.AssetStatus",
+    "Xero.Assets.API.Assets.Request.CreateHeaders",
+    "Xero.Assets.API.Assets.Request.CreateHeaders.Values",
+    "Xero.Assets.API.Assets.Request.ListQuery",
+    "Xero.Assets.API.Assets.Request.ListQuery.OrderBy",
+    "Xero.Assets.API.Assets.Request.ListQuery.SortDirection",
+    "Xero.Assets.API.Assets.Request.ListQuery.Status",
+    "Xero.Assets.Asset.AssetStatus",
+    "Xero.Assets.BookDepreciationSetting.AveragingMethod",
+    "Xero.Assets.BookDepreciationSetting.DepreciationCalculationMethod",
+    "Xero.Assets.BookDepreciationSetting.DepreciationMethod"
+  ],
+  "operations": {
+    "GET /AssetTypes": "assetTypes.list()",
+    "GET /Assets": "assets.list(_:)",
+    "GET /Assets/{id}": "assets.get(id:)",
+    "GET /Settings": "settings.get()",
+    "POST /AssetTypes": "assetTypes.create(_:_:)",
+    "POST /Assets": "assets.create(_:_:)"
+  },
+  "types": {
+    "Asset": "Asset",
+    "AssetType": "AssetType",
+    "Assets": "Assets",
+    "BookDepreciationDetail": "BookDepreciationDetail",
+    "BookDepreciationSetting": "BookDepreciationSetting",
+    "Pagination": "Pagination",
+    "Setting": "Setting"
+  }
+}

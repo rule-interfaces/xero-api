@@ -1,0 +1,20 @@
+{
+  "namespace": "Xero.Payroll.AU.V2",
+  "module": "Xero Payroll AU V2",
+  "operations": {
+    "GET /Timesheets": "list",
+    "POST /Timesheets": "create",
+    "DELETE /Timesheets/{TimesheetID}": "delete",
+    "POST /Timesheets/{TimesheetID}/Lines": "create",
+    "PUT /Timesheets/{TimesheetID}/Lines/{TimesheetLineID}": "update",
+    "DELETE /Timesheets/{TimesheetID}/Lines/{TimesheetLineID}": "delete"
+  },
+  "omitted": [
+    "Xero-Tenant-Id",
+    "xero-tenant-id"
+  ],
+  "steps": {
+    "/Timesheets/{TimesheetID}": "timesheet",
+    "/Timesheets/{TimesheetID}/Lines/{TimesheetLineID}": "timesheetLine"
+  }
+}

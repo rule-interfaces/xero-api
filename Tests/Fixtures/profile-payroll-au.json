@@ -1,0 +1,40 @@
+{
+  "namespace": "Xero.Payroll.AU",
+  "module": "Xero Payroll AU",
+  "omitted": [
+    "Xero-Tenant-Id",
+    "xero-tenant-id"
+  ],
+  "operations": {
+    "GET /Employees": "list",
+    "POST /Employees": "create",
+    "POST /Employees/{EmployeeID}": "update",
+    "GET /LeaveApplications": "list",
+    "POST /LeaveApplications": "create",
+    "GET /LeaveApplications/v2": "list",
+    "POST /LeaveApplications/{LeaveApplicationID}": "update",
+    "POST /PayItems": "create",
+    "GET /PayrollCalendars": "list",
+    "POST /PayrollCalendars": "create",
+    "GET /PayRuns": "list",
+    "POST /PayRuns": "create",
+    "POST /PayRuns/{PayRunID}": "update",
+    "POST /Payslip/{PayslipID}": "update",
+    "GET /Superfunds": "list",
+    "POST /Superfunds": "create",
+    "POST /Superfunds/{SuperFundID}": "update",
+    "GET /SuperfundProducts": "list",
+    "GET /Timesheets": "list",
+    "POST /Timesheets": "create",
+    "POST /Timesheets/{TimesheetID}": "update"
+  },
+  "steps": {
+    "/Employees/{EmployeeID}": "employee",
+    "/LeaveApplications/{LeaveApplicationID}": "leaveApplication",
+    "/PayrollCalendars/{PayrollCalendarID}": "payrollCalendar",
+    "/PayRuns/{PayRunID}": "payRun",
+    "/Payslip/{PayslipID}": "payslip",
+    "/Superfunds/{SuperFundID}": "superFund",
+    "/Timesheets/{TimesheetID}": "timesheet"
+  }
+}

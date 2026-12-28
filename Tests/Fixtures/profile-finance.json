@@ -1,0 +1,12 @@
+{
+  "namespace": "Xero.Finance",
+  "module": "Xero Finance",
+  "omitted": [
+    "Xero-Tenant-Id",
+    "xero-tenant-id"
+  ],
+  "operations": {
+    "GET /CashValidation": "list",
+    "GET /BankStatementsPlus/statements": "list"
+  }
+}

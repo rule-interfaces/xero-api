@@ -1,0 +1,12 @@
+{
+  "namespace": "Xero.App.Store",
+  "module": "Xero App Store",
+  "operations": {
+    "GET /subscriptions/{subscriptionId}/usage-records": "list"
+  },
+  "steps": {
+    "/subscriptions/{subscriptionId}": "subscription",
+    "/subscriptions/{subscriptionId}/items/{subscriptionItemId}": "subscriptionItem",
+    "/subscriptions/{subscriptionId}/items/{subscriptionItemId}/usage-records/{usageRecordId}": "usageRecord"
+  }
+}
