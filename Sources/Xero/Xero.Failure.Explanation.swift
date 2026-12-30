@@ -1,45 +1,25 @@
 import Coder_Macros
 public import JSON
 public import JSON_Macros
+import Product_Macro
 
 extension Xero.Failure {
     @Coded(keys: .snake, nulls: .omitted)
+    @Memberwise
     @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
         @Named("Type")
-        public var kind: String?
+        public var kind: String? = nil
         public var type: String?
         @Named("Title")
-        public var heading: String?
+        public var heading: String? = nil
         public var title: String?
         @Named("Detail")
-        public var summary: String?
+        public var summary: String? = nil
         public var detail: String?
         @Named("Message")
-        public var text: String?
+        public var text: String? = nil
         public var message: String?
         public var problem: JSON?
-
-        public init(
-            kind: String? = nil,
-            type: String? = nil,
-            heading: String? = nil,
-            title: String? = nil,
-            summary: String? = nil,
-            detail: String? = nil,
-            text: String? = nil,
-            message: String? = nil,
-            problem: JSON? = nil
-        ) {
-            self.kind = kind
-            self.type = type
-            self.heading = heading
-            self.title = title
-            self.summary = summary
-            self.detail = detail
-            self.text = text
-            self.message = message
-            self.problem = problem
-        }
     }
 }
 
