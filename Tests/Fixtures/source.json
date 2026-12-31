@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-accountdata.yaml",
+    "file": "Tests/Fixtures/xero-accountdata.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-app-store.yaml",
+    "file": "Tests/Fixtures/xero-app-store.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-finance.yaml",
+    "file": "Tests/Fixtures/xero-finance.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-identity.yaml",
+    "file": "Tests/Fixtures/xero-identity.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-payroll-au-v2.yaml",
+    "file": "Tests/Fixtures/xero-payroll-au-v2.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-payroll-au.yaml",
+    "file": "Tests/Fixtures/xero-payroll-au.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-payroll-nz.yaml",
+    "file": "Tests/Fixtures/xero-payroll-nz.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-payroll-uk.yaml",
+    "file": "Tests/Fixtures/xero-payroll-uk.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-projects.yaml",
+    "file": "Tests/Fixtures/xero-projects.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-webhooks.yaml",
+    "file": "Tests/Fixtures/xero-webhooks.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero_accounting.yaml",
+    "file": "Tests/Fixtures/xero_accounting.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero_assets.yaml",
+    "file": "Tests/Fixtures/xero_assets.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero_bankfeeds.yaml",
+    "file": "Tests/Fixtures/xero_bankfeeds.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero_files.yaml",
+    "file": "Tests/Fixtures/xero_files.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero_bankfeeds_v2.yaml",
+    "file": "Tests/Fixtures/vendor/xero_bankfeeds_v2.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

@@ -2,7 +2,8 @@
 
 The fifteen `*.yaml` files in this folder are Xero's descriptions of its API, copied from
 https://github.com/XeroAPI/Xero-OpenAPI at commit `154bf85f474d` (committed 3 December 2026), under the same names.
-They were copied on 28 December 2026.
+They were first copied on 28 December 2026.
+The weekly update (`.github/workflows/update.yml`) copies them again, by the addresses in `source.json`.
 
 They are licensed under the MIT License, whose text stands in `LICENSE` beside them as it stands in that repository:
 Copyright (c) 2017 Xero Developer API. The README of that repository states the same licence with
@@ -13,6 +14,9 @@ Copyright (c) 2019 Xero Limited. Both copyright lines apply. This package is not
 One file is changed: in `xero_bankfeeds_v2.yaml` the lines that hold only the closing quote of a quoted text are
 indented. YAML 1.2 does not allow such a line to stand at the start of the line, and the values read are the same.
 The other files are unchanged.
+
+`vendor/xero_bankfeeds_v2.yaml` is that file as Xero has it. The weekly update does not write the indented copy; it
+stops when Xero's file differs from the one in `vendor`, and the change is then made to both by hand.
 
 ## Parts
 
