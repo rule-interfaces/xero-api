@@ -140,7 +140,8 @@
               "type": "object",
               "properties": {
                 "eventCategory": {
-                  "const": "CREDITNOTE"
+                  "type": "string",
+                  "enum": ["CREDITNOTE"]
                 },
                 "data": {
                   "type": "object",
@@ -261,7 +262,8 @@
               "type": "object",
               "properties": {
                 "eventCategory": {
-                  "const": "PREPAYMENT"
+                  "type": "string",
+                  "enum": ["PREPAYMENT"]
                 },
                 "data": {
                   "type": "object",
@@ -373,7 +375,8 @@
               "type": "object",
               "properties": {
                 "eventCategory": {
-                  "const": "OVERPAYMENT"
+                  "type": "string",
+                  "enum": ["OVERPAYMENT"]
                 },
                 "data": {
                   "type": "object",
@@ -485,7 +488,8 @@
               "type": "object",
               "properties": {
                 "eventCategory": {
-                  "const": "PAYMENT"
+                  "type": "string",
+                  "enum": ["PAYMENT"]
                 },
                 "data": {
                   "type": "object",
