@@ -82,4 +82,21 @@ extension `Xero.Failure Tests` {
 
         #expect(try Xero.Failure.refusal.parse(&response) == failure)
     }
+
+    @Test
+    func `a call that gets no answer is unreachable`() async {
+        struct Offline: Swift.Error {}
+        let api = Xero.Identity.API(sending: { _ in throw Offline() })
+
+        await #expect(throws: Xero.Failure.unreachable) {
+            _ = try await Xero.Identity.Path(api).connections.list()
+        }
+    }
+
+    @Test
+    func `an answer that cannot be read is unreadable`() async {
+        await #expect(throws: Xero.Failure.unreadable) {
+            _ = try await Self.answering(.ok, "not JSON").connections.list()
+        }
+    }
 }
