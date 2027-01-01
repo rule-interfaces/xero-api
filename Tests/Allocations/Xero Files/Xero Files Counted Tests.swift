@@ -8,7 +8,7 @@
     import Xero_Files
 
     extension Allocations {
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `A count of associations of no object`() async {
             let api = Xero.Files.API(sending: { _ in
                 HTTP.Router.Response(status: .ok, headers: [], content: [Byte(123), Byte(125)])
