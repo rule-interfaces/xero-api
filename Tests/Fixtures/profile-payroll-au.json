@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/xero-payroll-au.yaml",
   "namespace": "Xero.Payroll.AU",
   "module": "Xero Payroll AU",
   "omitted": [

@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/xero_bankfeeds_v2.yaml",
   "namespace": "Xero.Bank.Feeds.V2",
   "module": "Xero Bank Feeds V2",
   "operations": {

@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/xero-app-store.yaml",
   "namespace": "Xero.App.Store",
   "module": "Xero App Store",
   "operations": {

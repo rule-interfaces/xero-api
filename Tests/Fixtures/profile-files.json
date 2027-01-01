@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/xero_files.yaml",
   "namespace": "Xero.Files",
   "module": "Xero Files",
   "operations": {

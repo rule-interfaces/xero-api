@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/xero_accounting.yaml",
   "namespace": "Xero.Accounting",
   "module": "Xero Accounting",
   "omitted": [

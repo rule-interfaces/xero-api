@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/xero-identity.yaml",
   "namespace": "Xero.Identity",
   "module": "Xero Identity",
   "operations": {

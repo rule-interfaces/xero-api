@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/xero-payroll-nz.yaml",
   "namespace": "Xero.Payroll.NZ",
   "module": "Xero Payroll NZ",
   "operations": {
