@@ -1,5 +1,6 @@
+public import Coder
+public import IETF_RFC_3339
 public import Xero_Accounting_Contracts_2
-public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
     public struct PurchaseOrders: Sendable {
@@ -13,25 +14,45 @@ extension Xero.Accounting.Path {
 
 extension Xero.Accounting.Path.PurchaseOrders {
     public func list(
-        _ query: XeroAccountingContracts2.PurchaseOrders.Request.ListQuery,
-        _ headers: XeroAccountingContracts2.PurchaseOrders.Request.ListHeaders
+        status: XeroAccountingContracts2.PurchaseOrders.Request.ListQuery.Status? = nil,
+        dateFrom: String? = nil,
+        dateTo: String? = nil,
+        order: String? = nil,
+        page: Int64? = nil,
+        pageSize: Int64? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.PurchaseOrders {
-        try await self.contract.purchaseOrders.list(query, headers)
+        try await self.contract.purchaseOrders.list(
+            XeroAccountingContracts2.PurchaseOrders.Request.ListQuery(status: status, dateFrom: dateFrom, dateTo: dateTo, order: order, page: page, pageSize: pageSize),
+            XeroAccountingContracts2.PurchaseOrders.Request.ListHeaders(ifModifiedSince: ifModifiedSince)
+        )
     }
 
     public func updateOrCreate(
-        _ query: XeroAccountingContracts2.PurchaseOrders.Request.UpdateOrCreateQuery,
-        _ headers: XeroAccountingContracts2.PurchaseOrders.Request.UpdateOrCreateHeaders,
-        _ request: XeroAccountingContracts2.PurchaseOrders.Request.UpdateOrCreate
+        summarizeErrors: Bool? = nil,
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        purchaseOrders: [Xero.Accounting.PurchaseOrder]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.PurchaseOrders {
-        try await self.contract.purchaseOrders.updateOrCreate(query, headers, request)
+        try await self.contract.purchaseOrders.updateOrCreate(
+            XeroAccountingContracts2.PurchaseOrders.Request.UpdateOrCreateQuery(summarizeErrors: summarizeErrors),
+            XeroAccountingContracts2.PurchaseOrders.Request.UpdateOrCreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.PurchaseOrders.Request.UpdateOrCreate(pagination: pagination, warnings: warnings, purchaseOrders: purchaseOrders)
+        )
     }
 
     public func create(
-        _ query: XeroAccountingContracts2.PurchaseOrders.Request.CreateQuery,
-        _ headers: XeroAccountingContracts2.PurchaseOrders.Request.CreateHeaders,
-        _ request: XeroAccountingContracts2.PurchaseOrders.Request.Create
+        summarizeErrors: Bool? = nil,
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        purchaseOrders: [Xero.Accounting.PurchaseOrder]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.PurchaseOrders {
-        try await self.contract.purchaseOrders.create(query, headers, request)
+        try await self.contract.purchaseOrders.create(
+            XeroAccountingContracts2.PurchaseOrders.Request.CreateQuery(summarizeErrors: summarizeErrors),
+            XeroAccountingContracts2.PurchaseOrders.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.PurchaseOrders.Request.Create(pagination: pagination, warnings: warnings, purchaseOrders: purchaseOrders)
+        )
     }
 }

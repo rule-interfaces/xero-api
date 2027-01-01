@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_2
+import Xero_Accounting_Contracts_2
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.Prepayment {
@@ -16,10 +16,15 @@ extension Xero.Accounting.Path.Prepayment {
 
 extension Xero.Accounting.Path.Prepayment.Allocations {
     public func create(
-        _ query: XeroAccountingContracts2.Prepayments.Allocations.Request.CreateQuery,
-        _ headers: XeroAccountingContracts2.Prepayments.Allocations.Request.CreateHeaders,
-        _ request: XeroAccountingContracts2.Prepayments.Allocations.Request.Create
+        summarizeErrors: Bool? = nil,
+        allocations: [Xero.Accounting.Allocation]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Allocations {
-        try await self.contract.prepayments.allocations.create(prepaymentId: self.prepaymentId, query, headers, request)
+        try await self.contract.prepayments.allocations.create(
+            prepaymentId: self.prepaymentId,
+            XeroAccountingContracts2.Prepayments.Allocations.Request.CreateQuery(summarizeErrors: summarizeErrors),
+            XeroAccountingContracts2.Prepayments.Allocations.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.Prepayments.Allocations.Request.Create(allocations: allocations)
+        )
     }
 }

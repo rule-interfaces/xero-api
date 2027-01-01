@@ -1,4 +1,4 @@
-public import Xero_Accounting_Contracts_2
+import Xero_Accounting_Contracts_2
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -17,18 +17,26 @@ extension Xero.Accounting.Path.RepeatingInvoices {
     }
 
     public func updateOrCreate(
-        _ query: XeroAccountingContracts2.RepeatingInvoices.Request.UpdateOrCreateQuery,
-        _ headers: XeroAccountingContracts2.RepeatingInvoices.Request.UpdateOrCreateHeaders,
-        _ request: XeroAccountingContracts2.RepeatingInvoices.Request.UpdateOrCreate
+        summarizeErrors: Bool? = nil,
+        repeatingInvoices: [Xero.Accounting.RepeatingInvoice]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.RepeatingInvoices {
-        try await self.contract.repeatingInvoices.updateOrCreate(query, headers, request)
+        try await self.contract.repeatingInvoices.updateOrCreate(
+            XeroAccountingContracts2.RepeatingInvoices.Request.UpdateOrCreateQuery(summarizeErrors: summarizeErrors),
+            XeroAccountingContracts2.RepeatingInvoices.Request.UpdateOrCreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.RepeatingInvoices.Request.UpdateOrCreate(repeatingInvoices: repeatingInvoices)
+        )
     }
 
     public func create(
-        _ query: XeroAccountingContracts2.RepeatingInvoices.Request.CreateQuery,
-        _ headers: XeroAccountingContracts2.RepeatingInvoices.Request.CreateHeaders,
-        _ request: XeroAccountingContracts2.RepeatingInvoices.Request.Create
+        summarizeErrors: Bool? = nil,
+        repeatingInvoices: [Xero.Accounting.RepeatingInvoice]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.RepeatingInvoices {
-        try await self.contract.repeatingInvoices.create(query, headers, request)
+        try await self.contract.repeatingInvoices.create(
+            XeroAccountingContracts2.RepeatingInvoices.Request.CreateQuery(summarizeErrors: summarizeErrors),
+            XeroAccountingContracts2.RepeatingInvoices.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.RepeatingInvoices.Request.Create(repeatingInvoices: repeatingInvoices)
+        )
     }
 }

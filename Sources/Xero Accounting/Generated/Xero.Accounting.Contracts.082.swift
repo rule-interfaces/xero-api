@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -17,10 +17,11 @@ extension Xero.Accounting.Path {
 extension Xero.Accounting.Path.ExpenseClaim {
     public func get() async throws(Xero.Accounting.Failure) -> Xero.Accounting.ExpenseClaims { try await self.contract.expenseClaims.get(expenseClaimId: self.expenseClaimId) }
 
-    public func update(
-        _ headers: XeroAccountingContracts1.ExpenseClaims.Request.UpdateHeaders,
-        _ request: XeroAccountingContracts1.ExpenseClaims.Request.Update
-    ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.ExpenseClaims {
-        try await self.contract.expenseClaims.update(expenseClaimId: self.expenseClaimId, headers, request)
+    public func update(expenseClaims: [Xero.Accounting.ExpenseClaim]? = nil, idempotencyKey: String? = nil) async throws(Xero.Accounting.Failure) -> Xero.Accounting.ExpenseClaims {
+        try await self.contract.expenseClaims.update(
+            expenseClaimId: self.expenseClaimId,
+            XeroAccountingContracts1.ExpenseClaims.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.ExpenseClaims.Request.Update(expenseClaims: expenseClaims)
+        )
     }
 }

@@ -1,3 +1,6 @@
+public import Coder
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import Xero_Payroll_NZ_Types
 
 extension Xero.Payroll.NZ.Path {
@@ -16,9 +19,26 @@ extension Xero.Payroll.NZ.Path.PayRunCalendars {
     }
 
     public func create(
-        _ headers: XeroPayrollNZContracts.API.PayRunCalendars.Request.CreateHeaders,
-        _ request: XeroPayrollNZContracts.API.PayRunCalendars.Request.Create
+        name: String,
+        calendarType: XeroPayrollNZContracts.API.PayRunCalendars.Request.Create.CalendarType,
+        periodStartDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        paymentDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        payrollCalendarId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        periodEndDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>? = nil,
+        updatedDateUtc: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.NZ.Failure) -> Xero.Payroll.NZ.PayRunCalendarObject {
-        try await self.contract.payRunCalendars.create(headers, request)
+        try await self.contract.payRunCalendars.create(
+            XeroPayrollNZContracts.API.PayRunCalendars.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollNZContracts.API.PayRunCalendars.Request.Create(
+                name: name,
+                calendarType: calendarType,
+                periodStartDate: periodStartDate,
+                paymentDate: paymentDate,
+                payrollCalendarId: payrollCalendarId,
+                periodEndDate: periodEndDate,
+                updatedDateUtc: updatedDateUtc
+            )
+        )
     }
 }

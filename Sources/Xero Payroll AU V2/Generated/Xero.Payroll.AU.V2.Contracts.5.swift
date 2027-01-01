@@ -1,3 +1,6 @@
+public import Coder
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import Xero_Payroll_AU_V2_Types
 
 extension Xero.Payroll.AU.V2.Path {
@@ -25,9 +28,30 @@ extension Xero.Payroll.AU.V2.Path.Timesheets {
     }
 
     public func create(
-        _ headers: XeroPayrollAUV2Contracts.API.Timesheets.Request.CreateHeaders,
-        _ request: XeroPayrollAUV2Contracts.API.Timesheets.Request.Create
+        payrollCalendarId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        employeeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        startDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        endDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        timesheetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        status: XeroPayrollAUV2Contracts.API.Timesheets.Request.Create.Status? = nil,
+        totalHours: Double? = nil,
+        updatedDateUtc: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        timesheetLines: [Xero.Payroll.AU.V2.TimesheetLine]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.AU.V2.Failure) -> Xero.Payroll.AU.V2.TimesheetObject {
-        try await self.contract.timesheets.create(headers, request)
+        try await self.contract.timesheets.create(
+            XeroPayrollAUV2Contracts.API.Timesheets.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollAUV2Contracts.API.Timesheets.Request.Create(
+                payrollCalendarId: payrollCalendarId,
+                employeeId: employeeId,
+                startDate: startDate,
+                endDate: endDate,
+                timesheetId: timesheetId,
+                status: status,
+                totalHours: totalHours,
+                updatedDateUtc: updatedDateUtc,
+                timesheetLines: timesheetLines
+            )
+        )
     }
 }

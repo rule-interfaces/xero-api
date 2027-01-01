@@ -2,6 +2,7 @@ public import Coder
 import Coder_Macros
 public import IETF_RFC_3339
 public import JSON
+public import JSON_Decimal
 import JSON_IETF_RFC_3339
 public import JSON_Macros
 
@@ -23,15 +24,15 @@ extension Xero.Assets {
         @Named("currentAccumDepreciationAmount")
         public var currentAccumDepreciationAmount: Double?
         @Named("businessUseCapitalGain")
-        public var businessUseCapitalGain: Double?
+        public var businessUseCapitalGain: JSON.Decimal?
         @Named("businessUseCurrentGainLoss")
-        public var businessUseCurrentGainLoss: Double?
+        public var businessUseCurrentGainLoss: JSON.Decimal?
         @Named("privateUseCapitalGain")
-        public var privateUseCapitalGain: Double?
+        public var privateUseCapitalGain: JSON.Decimal?
         @Named("privateUseCurrentGainLoss")
-        public var privateUseCurrentGainLoss: Double?
+        public var privateUseCurrentGainLoss: JSON.Decimal?
         @Named("initialDeductionPercentage")
-        public var initialDeductionPercentage: Double?
+        public var initialDeductionPercentage: JSON.Decimal?
 
         public init(
             currentCapitalGain: Double? = nil,
@@ -41,11 +42,11 @@ extension Xero.Assets {
             residualValue: Double? = nil,
             priorAccumDepreciationAmount: Double? = nil,
             currentAccumDepreciationAmount: Double? = nil,
-            businessUseCapitalGain: Double? = nil,
-            businessUseCurrentGainLoss: Double? = nil,
-            privateUseCapitalGain: Double? = nil,
-            privateUseCurrentGainLoss: Double? = nil,
-            initialDeductionPercentage: Double? = nil
+            businessUseCapitalGain: JSON.Decimal? = nil,
+            businessUseCurrentGainLoss: JSON.Decimal? = nil,
+            privateUseCapitalGain: JSON.Decimal? = nil,
+            privateUseCurrentGainLoss: JSON.Decimal? = nil,
+            initialDeductionPercentage: JSON.Decimal? = nil
         ) {
             self.currentCapitalGain = currentCapitalGain
             self.currentGainLoss = currentGainLoss

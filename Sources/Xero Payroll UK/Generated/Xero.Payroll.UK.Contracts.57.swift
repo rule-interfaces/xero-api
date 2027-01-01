@@ -17,9 +17,14 @@ extension Xero.Payroll.UK.Path.Employee.PaymentMethods {
     public func get() async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.PaymentMethodObject { try await self.contract.employees.paymentMethods.get(employeeId: self.employeeId) }
 
     public func create(
-        _ headers: XeroPayrollUKContracts.API.Employees.PaymentMethods.Request.CreateHeaders,
-        _ request: XeroPayrollUKContracts.API.Employees.PaymentMethods.Request.Create
+        paymentMethod: XeroPayrollUKContracts.API.Employees.PaymentMethods.Request.Create.PaymentMethod,
+        bankAccounts: [Xero.Payroll.UK.BankAccount]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.PaymentMethodObject {
-        try await self.contract.employees.paymentMethods.create(employeeId: self.employeeId, headers, request)
+        try await self.contract.employees.paymentMethods.create(
+            employeeId: self.employeeId,
+            XeroPayrollUKContracts.API.Employees.PaymentMethods.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollUKContracts.API.Employees.PaymentMethods.Request.Create(paymentMethod: paymentMethod, bankAccounts: bankAccounts)
+        )
     }
 }

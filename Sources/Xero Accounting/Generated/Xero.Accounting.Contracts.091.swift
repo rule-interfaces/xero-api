@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -19,12 +19,13 @@ extension Xero.Accounting.Path.Item {
         try await self.contract.items.get(itemId: self.itemId, XeroAccountingContracts1.Items.Request.GetQuery(unitdp: unitdp))
     }
 
-    public func update(
-        _ query: XeroAccountingContracts1.Items.Request.UpdateQuery,
-        _ headers: XeroAccountingContracts1.Items.Request.UpdateHeaders,
-        _ request: XeroAccountingContracts1.Items.Request.Update
-    ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Items {
-        try await self.contract.items.update(itemId: self.itemId, query, headers, request)
+    public func update(unitdp: Int64? = nil, items: [Xero.Accounting.Item]? = nil, idempotencyKey: String? = nil) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Items {
+        try await self.contract.items.update(
+            itemId: self.itemId,
+            XeroAccountingContracts1.Items.Request.UpdateQuery(unitdp: unitdp),
+            XeroAccountingContracts1.Items.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.Items.Request.Update(items: items)
+        )
     }
 
     public func delete() async throws(Xero.Accounting.Failure) { try await self.contract.items.delete(itemId: self.itemId) }

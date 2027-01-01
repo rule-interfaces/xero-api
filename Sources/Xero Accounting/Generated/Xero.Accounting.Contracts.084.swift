@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -20,14 +20,26 @@ extension Xero.Accounting.Path.Invoice {
     }
 
     public func update(
-        _ query: XeroAccountingContracts1.Invoices.Request.UpdateQuery,
-        _ headers: XeroAccountingContracts1.Invoices.Request.UpdateHeaders,
-        _ request: XeroAccountingContracts1.Invoices.Request.Update
+        unitdp: Int64? = nil,
+        allowBackorders: Bool? = nil,
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        invoices: [Xero.Accounting.Invoice]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Invoices {
-        try await self.contract.invoices.update(invoiceId: self.invoiceId, query, headers, request)
+        try await self.contract.invoices.update(
+            invoiceId: self.invoiceId,
+            XeroAccountingContracts1.Invoices.Request.UpdateQuery(unitdp: unitdp, allowBackorders: allowBackorders),
+            XeroAccountingContracts1.Invoices.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.Invoices.Request.Update(pagination: pagination, warnings: warnings, invoices: invoices)
+        )
     }
 
-    public func email(_ headers: XeroAccountingContracts1.Invoices.Request.EmailHeaders, _ request: XeroAccountingContracts1.Invoices.Request.Email) async throws(Xero.Accounting.Failure) {
-        try await self.contract.invoices.email(invoiceId: self.invoiceId, headers, request)
+    public func email(status: String? = nil, idempotencyKey: String? = nil) async throws(Xero.Accounting.Failure) {
+        try await self.contract.invoices.email(
+            invoiceId: self.invoiceId,
+            XeroAccountingContracts1.Invoices.Request.EmailHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.Invoices.Request.Email(status: status)
+        )
     }
 }

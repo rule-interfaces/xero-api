@@ -1,3 +1,5 @@
+public import Coder
+public import IETF_RFC_9562
 public import Xero_Payroll_NZ_Types
 
 extension Xero.Payroll.NZ.Path {
@@ -16,9 +18,30 @@ extension Xero.Payroll.NZ.Path.Reimbursements {
     }
 
     public func create(
-        _ headers: XeroPayrollNZContracts.API.Reimbursements.Request.CreateHeaders,
-        _ request: XeroPayrollNZContracts.API.Reimbursements.Request.Create
+        name: String,
+        accountId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        reimbursementId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        currentRecord: Bool? = nil,
+        reimbursementCategory: XeroPayrollNZContracts.API.Reimbursements.Request.Create.ReimbursementCategory? = nil,
+        calculationType: XeroPayrollNZContracts.API.Reimbursements.Request.Create.CalculationType? = nil,
+        standardAmount: String? = nil,
+        standardTypeOfUnits: XeroPayrollNZContracts.API.Reimbursements.Request.Create.StandardTypeOfUnits? = nil,
+        standardRatePerUnit: Double? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.NZ.Failure) -> Xero.Payroll.NZ.ReimbursementObject {
-        try await self.contract.reimbursements.create(headers, request)
+        try await self.contract.reimbursements.create(
+            XeroPayrollNZContracts.API.Reimbursements.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollNZContracts.API.Reimbursements.Request.Create(
+                name: name,
+                accountId: accountId,
+                reimbursementId: reimbursementId,
+                currentRecord: currentRecord,
+                reimbursementCategory: reimbursementCategory,
+                calculationType: calculationType,
+                standardAmount: standardAmount,
+                standardTypeOfUnits: standardTypeOfUnits,
+                standardRatePerUnit: standardRatePerUnit
+            )
+        )
     }
 }

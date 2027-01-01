@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.CreditNote {
@@ -16,10 +16,15 @@ extension Xero.Accounting.Path.CreditNote {
 
 extension Xero.Accounting.Path.CreditNote.Allocations {
     public func create(
-        _ query: XeroAccountingContracts1.CreditNotes.Allocations.Request.CreateQuery,
-        _ headers: XeroAccountingContracts1.CreditNotes.Allocations.Request.CreateHeaders,
-        _ request: XeroAccountingContracts1.CreditNotes.Allocations.Request.Create
+        summarizeErrors: Bool? = nil,
+        allocations: [Xero.Accounting.Allocation]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Allocations {
-        try await self.contract.creditNotes.allocations.create(creditNoteId: self.creditNoteId, query, headers, request)
+        try await self.contract.creditNotes.allocations.create(
+            creditNoteId: self.creditNoteId,
+            XeroAccountingContracts1.CreditNotes.Allocations.Request.CreateQuery(summarizeErrors: summarizeErrors),
+            XeroAccountingContracts1.CreditNotes.Allocations.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.CreditNotes.Allocations.Request.Create(allocations: allocations)
+        )
     }
 }

@@ -2,7 +2,6 @@ public import Byte
 public import Coder
 public import IETF_RFC_9562
 public import Xero_Accounting_Contracts_1
-public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.Invoice {
     public struct FileName: Sendable {

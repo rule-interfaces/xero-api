@@ -1,3 +1,5 @@
+public import Coder
+public import IETF_RFC_3339
 public import Xero_Payroll_AU_Types
 
 extension Xero.Payroll.AU.Path {
@@ -12,10 +14,15 @@ extension Xero.Payroll.AU.Path {
 
 extension Xero.Payroll.AU.Path.PayRuns {
     public func list(
-        _ query: XeroPayrollAUContracts.API.PayRuns.Request.ListQuery,
-        _ headers: XeroPayrollAUContracts.API.PayRuns.Request.ListHeaders
+        where: String? = nil,
+        order: String? = nil,
+        page: Int64? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Xero.Payroll.AU.Failure) -> Xero.Payroll.AU.PayRuns {
-        try await self.contract.payRuns.list(query, headers)
+        try await self.contract.payRuns.list(
+            XeroPayrollAUContracts.API.PayRuns.Request.ListQuery(where: `where`, order: order, page: page),
+            XeroPayrollAUContracts.API.PayRuns.Request.ListHeaders(ifModifiedSince: ifModifiedSince)
+        )
     }
 
     public func create(_ headers: XeroPayrollAUContracts.API.PayRuns.Request.CreateHeaders, _ request: [Xero.Payroll.AU.PayRun]) async throws(Xero.Payroll.AU.Failure) -> Xero.Payroll.AU.PayRuns {

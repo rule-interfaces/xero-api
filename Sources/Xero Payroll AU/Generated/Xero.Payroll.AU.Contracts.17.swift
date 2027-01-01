@@ -1,3 +1,5 @@
+public import Coder
+public import IETF_RFC_3339
 public import Xero_Payroll_AU_Types
 
 extension Xero.Payroll.AU.Path {
@@ -12,16 +14,27 @@ extension Xero.Payroll.AU.Path {
 
 extension Xero.Payroll.AU.Path.PayItems {
     public func get(
-        _ query: XeroPayrollAUContracts.API.PayItems.Request.GetQuery,
-        _ headers: XeroPayrollAUContracts.API.PayItems.Request.GetHeaders
+        where: String? = nil,
+        order: String? = nil,
+        page: Int64? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Xero.Payroll.AU.Failure) -> Xero.Payroll.AU.PayItems {
-        try await self.contract.payItems.get(query, headers)
+        try await self.contract.payItems.get(
+            XeroPayrollAUContracts.API.PayItems.Request.GetQuery(where: `where`, order: order, page: page),
+            XeroPayrollAUContracts.API.PayItems.Request.GetHeaders(ifModifiedSince: ifModifiedSince)
+        )
     }
 
     public func create(
-        _ headers: XeroPayrollAUContracts.API.PayItems.Request.CreateHeaders,
-        _ request: XeroPayrollAUContracts.API.PayItems.Request.Create
+        earningsRates: [Xero.Payroll.AU.EarningsRate]? = nil,
+        deductionTypes: [Xero.Payroll.AU.DeductionType]? = nil,
+        leaveTypes: [Xero.Payroll.AU.LeaveType]? = nil,
+        reimbursementTypes: [Xero.Payroll.AU.ReimbursementType]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.AU.Failure) -> Xero.Payroll.AU.PayItems {
-        try await self.contract.payItems.create(headers, request)
+        try await self.contract.payItems.create(
+            XeroPayrollAUContracts.API.PayItems.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollAUContracts.API.PayItems.Request.Create(earningsRates: earningsRates, deductionTypes: deductionTypes, leaveTypes: leaveTypes, reimbursementTypes: reimbursementTypes)
+        )
     }
 }

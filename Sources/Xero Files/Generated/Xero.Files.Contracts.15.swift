@@ -17,10 +17,30 @@ extension Xero.Files.Path.File {
     public func get() async throws(Xero.Files.Failure) -> Xero.Files.FileObject { try await self.contract.files.get(fileId: self.fileId) }
 
     public func update(
-        _ headers: XeroFilesContracts.API.Files.Request.UpdateHeaders,
-        _ request: XeroFilesContracts.API.Files.Request.Update
+        name: String? = nil,
+        mimeType: String? = nil,
+        size: Int64? = nil,
+        createdDateUtc: String? = nil,
+        updatedDateUtc: String? = nil,
+        user: Xero.Files.User? = nil,
+        id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        folderId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Files.Failure) -> Xero.Files.FileObject {
-        try await self.contract.files.update(fileId: self.fileId, headers, request)
+        try await self.contract.files.update(
+            fileId: self.fileId,
+            XeroFilesContracts.API.Files.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroFilesContracts.API.Files.Request.Update(
+                name: name,
+                mimeType: mimeType,
+                size: size,
+                createdDateUtc: createdDateUtc,
+                updatedDateUtc: updatedDateUtc,
+                user: user,
+                id: id,
+                folderId: folderId
+            )
+        )
     }
 
     public func delete() async throws(Xero.Files.Failure) { try await self.contract.files.delete(fileId: self.fileId) }

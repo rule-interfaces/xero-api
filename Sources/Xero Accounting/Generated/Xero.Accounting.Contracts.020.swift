@@ -1,4 +1,6 @@
-public import Xero_Accounting_Contracts_2
+public import Coder
+public import IETF_RFC_3339
+import Xero_Accounting_Contracts_2
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -13,25 +15,43 @@ extension Xero.Accounting.Path {
 
 extension Xero.Accounting.Path.ManualJournals {
     public func list(
-        _ query: XeroAccountingContracts2.ManualJournals.Request.ListQuery,
-        _ headers: XeroAccountingContracts2.ManualJournals.Request.ListHeaders
+        where: String? = nil,
+        order: String? = nil,
+        page: Int64? = nil,
+        pageSize: Int64? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.ManualJournals {
-        try await self.contract.manualJournals.list(query, headers)
+        try await self.contract.manualJournals.list(
+            XeroAccountingContracts2.ManualJournals.Request.ListQuery(where: `where`, order: order, page: page, pageSize: pageSize),
+            XeroAccountingContracts2.ManualJournals.Request.ListHeaders(ifModifiedSince: ifModifiedSince)
+        )
     }
 
     public func updateOrCreate(
-        _ query: XeroAccountingContracts2.ManualJournals.Request.UpdateOrCreateQuery,
-        _ headers: XeroAccountingContracts2.ManualJournals.Request.UpdateOrCreateHeaders,
-        _ request: XeroAccountingContracts2.ManualJournals.Request.UpdateOrCreate
+        summarizeErrors: Bool? = nil,
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        manualJournals: [Xero.Accounting.ManualJournal]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.ManualJournals {
-        try await self.contract.manualJournals.updateOrCreate(query, headers, request)
+        try await self.contract.manualJournals.updateOrCreate(
+            XeroAccountingContracts2.ManualJournals.Request.UpdateOrCreateQuery(summarizeErrors: summarizeErrors),
+            XeroAccountingContracts2.ManualJournals.Request.UpdateOrCreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.ManualJournals.Request.UpdateOrCreate(pagination: pagination, warnings: warnings, manualJournals: manualJournals)
+        )
     }
 
     public func create(
-        _ query: XeroAccountingContracts2.ManualJournals.Request.CreateQuery,
-        _ headers: XeroAccountingContracts2.ManualJournals.Request.CreateHeaders,
-        _ request: XeroAccountingContracts2.ManualJournals.Request.Create
+        summarizeErrors: Bool? = nil,
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        manualJournals: [Xero.Accounting.ManualJournal]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.ManualJournals {
-        try await self.contract.manualJournals.create(query, headers, request)
+        try await self.contract.manualJournals.create(
+            XeroAccountingContracts2.ManualJournals.Request.CreateQuery(summarizeErrors: summarizeErrors),
+            XeroAccountingContracts2.ManualJournals.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.ManualJournals.Request.Create(pagination: pagination, warnings: warnings, manualJournals: manualJournals)
+        )
     }
 }

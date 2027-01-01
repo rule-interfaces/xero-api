@@ -1,4 +1,5 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Xero_Projects_Types
 
@@ -24,9 +25,15 @@ extension Xero.Projects.Path.Projects {
     }
 
     public func create(
-        _ headers: XeroProjectsContracts.API.Projects.Request.CreateHeaders,
-        _ request: XeroProjectsContracts.API.Projects.Request.Create
+        name: String,
+        contactId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        estimateAmount: Double? = nil,
+        deadlineUtc: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Projects.Failure) -> Xero.Projects.Project {
-        try await self.contract.projects.create(headers, request)
+        try await self.contract.projects.create(
+            XeroProjectsContracts.API.Projects.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroProjectsContracts.API.Projects.Request.Create(name: name, contactId: contactId, estimateAmount: estimateAmount, deadlineUtc: deadlineUtc)
+        )
     }
 }

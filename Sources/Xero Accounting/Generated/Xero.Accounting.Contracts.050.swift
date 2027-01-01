@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.BatchPayment {
@@ -17,10 +17,11 @@ extension Xero.Accounting.Path.BatchPayment {
 extension Xero.Accounting.Path.BatchPayment.History {
     public func list() async throws(Xero.Accounting.Failure) -> Xero.Accounting.HistoryRecords { try await self.contract.batchPayments.history.list(batchPaymentId: self.batchPaymentId) }
 
-    public func create(
-        _ headers: XeroAccountingContracts1.BatchPayments.History.Request.CreateHeaders,
-        _ request: XeroAccountingContracts1.BatchPayments.History.Request.Create
-    ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.HistoryRecords {
-        try await self.contract.batchPayments.history.create(batchPaymentId: self.batchPaymentId, headers, request)
+    public func create(historyRecords: [Xero.Accounting.HistoryRecord]? = nil, idempotencyKey: String? = nil) async throws(Xero.Accounting.Failure) -> Xero.Accounting.HistoryRecords {
+        try await self.contract.batchPayments.history.create(
+            batchPaymentId: self.batchPaymentId,
+            XeroAccountingContracts1.BatchPayments.History.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.BatchPayments.History.Request.Create(historyRecords: historyRecords)
+        )
     }
 }

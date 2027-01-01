@@ -1,3 +1,4 @@
+public import IETF_RFC_4648
 public import Xero_Files_Types
 
 extension Xero.Files.Path {
@@ -21,9 +22,15 @@ extension Xero.Files.Path.Files {
     }
 
     public func create(
-        _ headers: XeroFilesContracts.API.Files.Request.CreateHeaders2,
-        _ request: XeroFilesContracts.API.Files.Request.CreateHeaders
+        body: IETF.RFC.`4648`.Base64.Bytes,
+        name: String,
+        filename: String,
+        mimeType: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Files.Failure) -> Xero.Files.FileObject {
-        try await self.contract.files.create(headers, request)
+        try await self.contract.files.create(
+            XeroFilesContracts.API.Files.Request.CreateHeaders2(idempotencyKey: idempotencyKey),
+            XeroFilesContracts.API.Files.Request.CreateHeaders(body: body, name: name, filename: filename, mimeType: mimeType)
+        )
     }
 }

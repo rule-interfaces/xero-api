@@ -17,10 +17,18 @@ extension Xero.Files.Path.Folder {
     public func get() async throws(Xero.Files.Failure) -> Xero.Files.Folder { try await self.contract.folders.get(folderId: self.folderId) }
 
     public func update(
-        _ headers: XeroFilesContracts.API.Folders.Request.UpdateHeaders,
-        _ request: XeroFilesContracts.API.Folders.Request.Update
+        name: String? = nil,
+        fileCount: Int64? = nil,
+        email: String? = nil,
+        isInbox: Bool? = nil,
+        id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Files.Failure) -> Xero.Files.Folder {
-        try await self.contract.folders.update(folderId: self.folderId, headers, request)
+        try await self.contract.folders.update(
+            folderId: self.folderId,
+            XeroFilesContracts.API.Folders.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroFilesContracts.API.Folders.Request.Update(name: name, fileCount: fileCount, email: email, isInbox: isInbox, id: id)
+        )
     }
 
     public func delete() async throws(Xero.Files.Failure) { try await self.contract.folders.delete(folderId: self.folderId) }

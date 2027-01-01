@@ -2,6 +2,7 @@ public import Coder
 import Coder_Macros
 public import IETF_RFC_3339
 public import JSON
+public import JSON_Decimal
 import JSON_IETF_RFC_3339
 public import JSON_Macros
 
@@ -20,7 +21,7 @@ extension Xero.App.Store {
         @Named("usageRecordId")
         public var usageRecordId: String
         @Named("pricePerUnit")
-        public var pricePerUnit: Double
+        public var pricePerUnit: JSON.Decimal
         @Named("productId")
         public var productId: String
 
@@ -31,7 +32,7 @@ extension Xero.App.Store {
             testMode: Bool,
             recordedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             usageRecordId: String,
-            pricePerUnit: Double,
+            pricePerUnit: JSON.Decimal,
             productId: String
         ) {
             self.quantity = quantity

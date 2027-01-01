@@ -1,4 +1,5 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Xero_Projects_Types
 
@@ -18,10 +19,19 @@ extension Xero.Projects.Path.Project.TimeEntry {
     public func get() async throws(Xero.Projects.Failure) -> Xero.Projects.TimeEntry { try await self.contract.projects.time.get(projectId: self.projectId, timeEntryId: self.timeEntryId) }
 
     public func update(
-        _ headers: XeroProjectsContracts.API.Projects.Time.Request.UpdateHeaders,
-        _ request: XeroProjectsContracts.API.Projects.Time.Request.Update
+        userId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        taskId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        dateUtc: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        duration: Int64,
+        description: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Projects.Failure) {
-        try await self.contract.projects.time.update(projectId: self.projectId, timeEntryId: self.timeEntryId, headers, request)
+        try await self.contract.projects.time.update(
+            projectId: self.projectId,
+            timeEntryId: self.timeEntryId,
+            XeroProjectsContracts.API.Projects.Time.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroProjectsContracts.API.Projects.Time.Request.Update(userId: userId, taskId: taskId, dateUtc: dateUtc, duration: duration, description: description)
+        )
     }
 
     public func delete() async throws(Xero.Projects.Failure) { try await self.contract.projects.time.delete(projectId: self.projectId, timeEntryId: self.timeEntryId) }

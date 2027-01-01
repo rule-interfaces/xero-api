@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Xero_Accounting_Contracts_2
-public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.TrackingCategory {
     public struct TrackingOption: Sendable {
@@ -19,10 +18,18 @@ extension Xero.Accounting.Path.TrackingCategory {
 
 extension Xero.Accounting.Path.TrackingCategory.TrackingOption {
     public func update(
-        _ headers: XeroAccountingContracts2.TrackingCategories.Options.Request.UpdateHeaders,
-        _ request: XeroAccountingContracts2.TrackingCategories.Options.Request.Update
+        trackingOptionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        name: String? = nil,
+        status: XeroAccountingContracts2.TrackingCategories.Options.Request.Update.Status? = nil,
+        trackingCategoryId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.TrackingOptions {
-        try await self.contract.trackingCategories.options.update(trackingCategoryId: self.trackingCategoryId, trackingOptionId: self.trackingOptionId, headers, request)
+        try await self.contract.trackingCategories.options.update(
+            trackingCategoryId: self.trackingCategoryId,
+            trackingOptionId: self.trackingOptionId,
+            XeroAccountingContracts2.TrackingCategories.Options.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.TrackingCategories.Options.Request.Update(trackingOptionId: trackingOptionId, name: name, status: status, trackingCategoryId: trackingCategoryId)
+        )
     }
 
     public func delete() async throws(Xero.Accounting.Failure) -> Xero.Accounting.TrackingOptions {

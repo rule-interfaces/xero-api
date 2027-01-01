@@ -1,3 +1,6 @@
+public import Coder
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import Xero_Payroll_NZ_Types
 
 extension Xero.Payroll.NZ.Path {
@@ -16,9 +19,28 @@ extension Xero.Payroll.NZ.Path.LeaveTypes {
     }
 
     public func create(
-        _ headers: XeroPayrollNZContracts.API.LeaveTypes.Request.CreateHeaders,
-        _ request: XeroPayrollNZContracts.API.LeaveTypes.Request.Create
+        name: String,
+        isPaidLeave: Bool,
+        showOnPayslip: Bool,
+        leaveTypeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        updatedDateUtc: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        isActive: Bool? = nil,
+        typeOfUnits: String? = nil,
+        typeOfUnitsToAccrue: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.NZ.Failure) -> Xero.Payroll.NZ.LeaveTypeObject {
-        try await self.contract.leaveTypes.create(headers, request)
+        try await self.contract.leaveTypes.create(
+            XeroPayrollNZContracts.API.LeaveTypes.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollNZContracts.API.LeaveTypes.Request.Create(
+                name: name,
+                isPaidLeave: isPaidLeave,
+                showOnPayslip: showOnPayslip,
+                leaveTypeId: leaveTypeId,
+                updatedDateUtc: updatedDateUtc,
+                isActive: isActive,
+                typeOfUnits: typeOfUnits,
+                typeOfUnitsToAccrue: typeOfUnitsToAccrue
+            )
+        )
     }
 }

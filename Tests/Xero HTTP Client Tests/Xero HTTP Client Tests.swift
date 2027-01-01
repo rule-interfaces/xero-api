@@ -38,7 +38,7 @@
                 let client = try Xero.client(at: Xero.origin(), token: IETF.RFC.`6750`.Bearer(token: "token"), tenant: "tenant", over: network)
                 let accounting = Xero.Accounting.Path(Xero.Accounting.API(over: client))
                 await #expect(throws: Xero.Failure.self) {
-                    _ = try await accounting.currencies.create(.init(), .init(description: "Australian Dollar"))
+                    _ = try await accounting.currencies.create(description: "Australian Dollar")
                 }
             }
 

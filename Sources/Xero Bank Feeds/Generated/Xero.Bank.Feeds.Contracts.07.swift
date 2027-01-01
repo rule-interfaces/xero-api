@@ -12,9 +12,13 @@ extension Xero.Bank.Feeds.Path.FeedConnections {
 
 extension Xero.Bank.Feeds.Path.FeedConnections.DeleteRequests {
     public func delete(
-        _ headers: XeroBankFeedsContracts.API.FeedConnections.DeleteRequests.Request.DeleteHeaders,
-        _ request: XeroBankFeedsContracts.API.FeedConnections.DeleteRequests.Request.Delete
+        pagination: Xero.Bank.Feeds.Pagination? = nil,
+        items: [Xero.Bank.Feeds.FeedConnection]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Bank.Feeds.Failure) -> Xero.Bank.Feeds.FeedConnections {
-        try await self.contract.feedConnections.deleteRequests.delete(headers, request)
+        try await self.contract.feedConnections.deleteRequests.delete(
+            XeroBankFeedsContracts.API.FeedConnections.DeleteRequests.Request.DeleteHeaders(idempotencyKey: idempotencyKey),
+            XeroBankFeedsContracts.API.FeedConnections.DeleteRequests.Request.Delete(pagination: pagination, items: items)
+        )
     }
 }

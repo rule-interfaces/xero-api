@@ -18,16 +18,13 @@ extension Xero.App.Store.Path.Subscription.SubscriptionItem {
 }
 
 extension Xero.App.Store.Path.Subscription.SubscriptionItem.UsageRecord {
-    public func replace(
-        _ headers: XeroAppStoreContracts.API.Subscriptions.Items.UsageRecords.Request.ReplaceHeaders,
-        _ request: XeroAppStoreContracts.API.Subscriptions.Items.UsageRecords.Request.Replace
-    ) async throws(Xero.App.Store.Failure) -> Xero.App.Store.UsageRecord {
+    public func replace(quantity: Int32, idempotencyKey: String? = nil) async throws(Xero.App.Store.Failure) -> Xero.App.Store.UsageRecord {
         try await self.contract.subscriptions.items.usageRecords.replace(
             subscriptionId: self.subscriptionId,
             subscriptionItemId: self.subscriptionItemId,
             usageRecordId: self.usageRecordId,
-            headers,
-            request
+            XeroAppStoreContracts.API.Subscriptions.Items.UsageRecords.Request.ReplaceHeaders(idempotencyKey: idempotencyKey),
+            XeroAppStoreContracts.API.Subscriptions.Items.UsageRecords.Request.Replace(quantity: quantity)
         )
     }
 }

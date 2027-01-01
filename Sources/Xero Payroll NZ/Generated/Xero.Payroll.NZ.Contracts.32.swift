@@ -1,3 +1,5 @@
+public import Coder
+public import IETF_RFC_9562
 public import Xero_Payroll_NZ_Types
 
 extension Xero.Payroll.NZ.Path {
@@ -16,9 +18,32 @@ extension Xero.Payroll.NZ.Path.EarningsRates {
     }
 
     public func create(
-        _ headers: XeroPayrollNZContracts.API.EarningsRates.Request.CreateHeaders,
-        _ request: XeroPayrollNZContracts.API.EarningsRates.Request.Create
+        name: String,
+        earningsType: XeroPayrollNZContracts.API.EarningsRates.Request.Create.EarningsType,
+        rateType: XeroPayrollNZContracts.API.EarningsRates.Request.Create.RateType,
+        typeOfUnits: String,
+        expenseAccountId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        earningsRateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        currentRecord: Bool? = nil,
+        ratePerUnit: Double? = nil,
+        multipleOfOrdinaryEarningsRate: Double? = nil,
+        fixedAmount: Double? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.NZ.Failure) -> Xero.Payroll.NZ.EarningsRateObject {
-        try await self.contract.earningsRates.create(headers, request)
+        try await self.contract.earningsRates.create(
+            XeroPayrollNZContracts.API.EarningsRates.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollNZContracts.API.EarningsRates.Request.Create(
+                name: name,
+                earningsType: earningsType,
+                rateType: rateType,
+                typeOfUnits: typeOfUnits,
+                expenseAccountId: expenseAccountId,
+                earningsRateId: earningsRateId,
+                currentRecord: currentRecord,
+                ratePerUnit: ratePerUnit,
+                multipleOfOrdinaryEarningsRate: multipleOfOrdinaryEarningsRate,
+                fixedAmount: fixedAmount
+            )
+        )
     }
 }

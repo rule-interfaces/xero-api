@@ -17,16 +17,48 @@ extension Xero.Payroll.UK.Path.Employee.Ukopeningbalances {
     public func get() async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.EmployeeOpeningBalancesObject { try await self.contract.employees.ukopeningbalances.get(employeeId: self.employeeId) }
 
     public func create(
-        _ headers: XeroPayrollUKContracts.API.Employees.Ukopeningbalances.Request.CreateHeaders,
-        _ request: XeroPayrollUKContracts.API.Employees.Ukopeningbalances.Request.Create
+        statutoryAdoptionPay: Double? = nil,
+        statutoryMaternityPay: Double? = nil,
+        statutoryPaternityPay: Double? = nil,
+        statutorySharedParentalPay: Double? = nil,
+        statutorySickPay: Double? = nil,
+        priorEmployeeNumber: Double? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.EmployeeOpeningBalancesObject {
-        try await self.contract.employees.ukopeningbalances.create(employeeId: self.employeeId, headers, request)
+        try await self.contract.employees.ukopeningbalances.create(
+            employeeId: self.employeeId,
+            XeroPayrollUKContracts.API.Employees.Ukopeningbalances.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollUKContracts.API.Employees.Ukopeningbalances.Request.Create(
+                statutoryAdoptionPay: statutoryAdoptionPay,
+                statutoryMaternityPay: statutoryMaternityPay,
+                statutoryPaternityPay: statutoryPaternityPay,
+                statutorySharedParentalPay: statutorySharedParentalPay,
+                statutorySickPay: statutorySickPay,
+                priorEmployeeNumber: priorEmployeeNumber
+            )
+        )
     }
 
     public func update(
-        _ headers: XeroPayrollUKContracts.API.Employees.Ukopeningbalances.Request.UpdateHeaders,
-        _ request: XeroPayrollUKContracts.API.Employees.Ukopeningbalances.Request.Update
+        statutoryAdoptionPay: Double? = nil,
+        statutoryMaternityPay: Double? = nil,
+        statutoryPaternityPay: Double? = nil,
+        statutorySharedParentalPay: Double? = nil,
+        statutorySickPay: Double? = nil,
+        priorEmployeeNumber: Double? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.EmployeeOpeningBalancesObject {
-        try await self.contract.employees.ukopeningbalances.update(employeeId: self.employeeId, headers, request)
+        try await self.contract.employees.ukopeningbalances.update(
+            employeeId: self.employeeId,
+            XeroPayrollUKContracts.API.Employees.Ukopeningbalances.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollUKContracts.API.Employees.Ukopeningbalances.Request.Update(
+                statutoryAdoptionPay: statutoryAdoptionPay,
+                statutoryMaternityPay: statutoryMaternityPay,
+                statutoryPaternityPay: statutoryPaternityPay,
+                statutorySharedParentalPay: statutorySharedParentalPay,
+                statutorySickPay: statutorySickPay,
+                priorEmployeeNumber: priorEmployeeNumber
+            )
+        )
     }
 }

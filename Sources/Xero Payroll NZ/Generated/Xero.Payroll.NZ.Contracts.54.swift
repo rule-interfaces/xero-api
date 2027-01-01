@@ -1,4 +1,5 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Xero_Payroll_NZ_Types
 
@@ -16,10 +17,29 @@ extension Xero.Payroll.NZ.Path.Employee {
 
 extension Xero.Payroll.NZ.Path.Employee.LeaveStep {
     public func update(
-        _ headers: XeroPayrollNZContracts.API.Employees.Leave.Request.UpdateHeaders,
-        _ request: XeroPayrollNZContracts.API.Employees.Leave.Request.Update
+        leaveTypeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        description: String,
+        startDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        endDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        leaveId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        periods: [Xero.Payroll.NZ.LeavePeriod]? = nil,
+        updatedDateUtc: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.NZ.Failure) -> Xero.Payroll.NZ.EmployeeLeaveObject {
-        try await self.contract.employees.leave.update(employeeId: self.employeeId, leaveId: self.leaveId, headers, request)
+        try await self.contract.employees.leave.update(
+            employeeId: self.employeeId,
+            leaveId: self.leaveId,
+            XeroPayrollNZContracts.API.Employees.Leave.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollNZContracts.API.Employees.Leave.Request.Update(
+                leaveTypeId: leaveTypeId,
+                description: description,
+                startDate: startDate,
+                endDate: endDate,
+                leaveId: leaveId,
+                periods: periods,
+                updatedDateUtc: updatedDateUtc
+            )
+        )
     }
 
     public func delete() async throws(Xero.Payroll.NZ.Failure) -> Xero.Payroll.NZ.EmployeeLeaveObject {

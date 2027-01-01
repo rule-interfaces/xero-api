@@ -1,4 +1,5 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Xero_Payroll_UK_Types
 
@@ -18,10 +19,25 @@ extension Xero.Payroll.UK.Path.Timesheet {
 
 extension Xero.Payroll.UK.Path.Timesheet.TimesheetLine {
     public func update(
-        _ headers: XeroPayrollUKContracts.API.Timesheets.Lines.Request.UpdateHeaders,
-        _ request: XeroPayrollUKContracts.API.Timesheets.Lines.Request.Update
+        date: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        earningsRateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        numberOfUnits: Double,
+        timesheetLineId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        trackingItemId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.TimesheetLineObject {
-        try await self.contract.timesheets.lines.update(timesheetId: self.timesheetId, timesheetLineId: self.timesheetLineId, headers, request)
+        try await self.contract.timesheets.lines.update(
+            timesheetId: self.timesheetId,
+            timesheetLineId: self.timesheetLineId,
+            XeroPayrollUKContracts.API.Timesheets.Lines.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollUKContracts.API.Timesheets.Lines.Request.Update(
+                date: date,
+                earningsRateId: earningsRateId,
+                numberOfUnits: numberOfUnits,
+                timesheetLineId: timesheetLineId,
+                trackingItemId: trackingItemId
+            )
+        )
     }
 
     public func delete() async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.TimesheetLine {

@@ -1,4 +1,6 @@
-public import Xero_Accounting_Contracts_1
+public import Coder
+public import IETF_RFC_3339
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -13,25 +15,46 @@ extension Xero.Accounting.Path {
 
 extension Xero.Accounting.Path.CreditNotes {
     public func list(
-        _ query: XeroAccountingContracts1.CreditNotes.Request.ListQuery,
-        _ headers: XeroAccountingContracts1.CreditNotes.Request.ListHeaders
+        where: String? = nil,
+        order: String? = nil,
+        page: Int64? = nil,
+        unitdp: Int64? = nil,
+        pageSize: Int64? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.CreditNotes {
-        try await self.contract.creditNotes.list(query, headers)
+        try await self.contract.creditNotes.list(
+            XeroAccountingContracts1.CreditNotes.Request.ListQuery(where: `where`, order: order, page: page, unitdp: unitdp, pageSize: pageSize),
+            XeroAccountingContracts1.CreditNotes.Request.ListHeaders(ifModifiedSince: ifModifiedSince)
+        )
     }
 
     public func updateOrCreate(
-        _ query: XeroAccountingContracts1.CreditNotes.Request.UpdateOrCreateQuery,
-        _ headers: XeroAccountingContracts1.CreditNotes.Request.UpdateOrCreateHeaders,
-        _ request: XeroAccountingContracts1.CreditNotes.Request.UpdateOrCreate
+        summarizeErrors: Bool? = nil,
+        unitdp: Int64? = nil,
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        creditNotes: [Xero.Accounting.CreditNote]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.CreditNotes {
-        try await self.contract.creditNotes.updateOrCreate(query, headers, request)
+        try await self.contract.creditNotes.updateOrCreate(
+            XeroAccountingContracts1.CreditNotes.Request.UpdateOrCreateQuery(summarizeErrors: summarizeErrors, unitdp: unitdp),
+            XeroAccountingContracts1.CreditNotes.Request.UpdateOrCreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.CreditNotes.Request.UpdateOrCreate(pagination: pagination, warnings: warnings, creditNotes: creditNotes)
+        )
     }
 
     public func create(
-        _ query: XeroAccountingContracts1.CreditNotes.Request.CreateQuery,
-        _ headers: XeroAccountingContracts1.CreditNotes.Request.CreateHeaders,
-        _ request: XeroAccountingContracts1.CreditNotes.Request.Create
+        summarizeErrors: Bool? = nil,
+        unitdp: Int64? = nil,
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        creditNotes: [Xero.Accounting.CreditNote]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.CreditNotes {
-        try await self.contract.creditNotes.create(query, headers, request)
+        try await self.contract.creditNotes.create(
+            XeroAccountingContracts1.CreditNotes.Request.CreateQuery(summarizeErrors: summarizeErrors, unitdp: unitdp),
+            XeroAccountingContracts1.CreditNotes.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.CreditNotes.Request.Create(pagination: pagination, warnings: warnings, creditNotes: creditNotes)
+        )
     }
 }

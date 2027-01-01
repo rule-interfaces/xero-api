@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.BrandingTheme {
@@ -17,10 +17,11 @@ extension Xero.Accounting.Path.BrandingTheme {
 extension Xero.Accounting.Path.BrandingTheme.PaymentServices {
     public func list() async throws(Xero.Accounting.Failure) -> Xero.Accounting.PaymentServices { try await self.contract.brandingThemes.paymentServices.list(brandingThemeId: self.brandingThemeId) }
 
-    public func create(
-        _ headers: XeroAccountingContracts1.BrandingThemes.PaymentServices.Request.CreateHeaders,
-        _ request: XeroAccountingContracts1.BrandingThemes.PaymentServices.Request.Create
-    ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.PaymentServices {
-        try await self.contract.brandingThemes.paymentServices.create(brandingThemeId: self.brandingThemeId, headers, request)
+    public func create(paymentServices: [Xero.Accounting.PaymentService]? = nil, idempotencyKey: String? = nil) async throws(Xero.Accounting.Failure) -> Xero.Accounting.PaymentServices {
+        try await self.contract.brandingThemes.paymentServices.create(
+            brandingThemeId: self.brandingThemeId,
+            XeroAccountingContracts1.BrandingThemes.PaymentServices.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.BrandingThemes.PaymentServices.Request.Create(paymentServices: paymentServices)
+        )
     }
 }

@@ -1,4 +1,6 @@
-public import Xero_Accounting_Contracts_1
+public import Coder
+public import IETF_RFC_3339
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -13,24 +15,33 @@ extension Xero.Accounting.Path {
 
 extension Xero.Accounting.Path.BankTransfers {
     public func list(
-        _ query: XeroAccountingContracts1.BankTransfers.Request.ListQuery,
-        _ headers: XeroAccountingContracts1.BankTransfers.Request.ListHeaders
+        where: String? = nil,
+        order: String? = nil,
+        includeDeleted: Bool? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.BankTransfers {
-        try await self.contract.bankTransfers.list(query, headers)
+        try await self.contract.bankTransfers.list(
+            XeroAccountingContracts1.BankTransfers.Request.ListQuery(where: `where`, order: order, includeDeleted: includeDeleted),
+            XeroAccountingContracts1.BankTransfers.Request.ListHeaders(ifModifiedSince: ifModifiedSince)
+        )
     }
 
     public func delete(
-        _ query: XeroAccountingContracts1.BankTransfers.Request.DeleteQuery2,
-        _ headers: XeroAccountingContracts1.BankTransfers.Request.DeleteQueryHeaders,
-        _ request: XeroAccountingContracts1.BankTransfers.Request.DeleteQuery
+        summarizeErrors: Bool? = nil,
+        bankTransfers: [Xero.Accounting.BankTransferDelete]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.BankTransfers {
-        try await self.contract.bankTransfers.delete(query, headers, request)
+        try await self.contract.bankTransfers.delete(
+            XeroAccountingContracts1.BankTransfers.Request.DeleteQuery2(summarizeErrors: summarizeErrors),
+            XeroAccountingContracts1.BankTransfers.Request.DeleteQueryHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.BankTransfers.Request.DeleteQuery(bankTransfers: bankTransfers)
+        )
     }
 
-    public func create(
-        _ headers: XeroAccountingContracts1.BankTransfers.Request.CreateHeaders,
-        _ request: XeroAccountingContracts1.BankTransfers.Request.Create
-    ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.BankTransfers {
-        try await self.contract.bankTransfers.create(headers, request)
+    public func create(bankTransfers: [Xero.Accounting.BankTransfer]? = nil, idempotencyKey: String? = nil) async throws(Xero.Accounting.Failure) -> Xero.Accounting.BankTransfers {
+        try await self.contract.bankTransfers.create(
+            XeroAccountingContracts1.BankTransfers.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.BankTransfers.Request.Create(bankTransfers: bankTransfers)
+        )
     }
 }

@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -17,10 +17,11 @@ extension Xero.Accounting.Path {
 extension Xero.Accounting.Path.BankTransfer {
     public func get() async throws(Xero.Accounting.Failure) -> Xero.Accounting.BankTransfers { try await self.contract.bankTransfers.get(bankTransferId: self.bankTransferId) }
 
-    public func delete(
-        _ headers: XeroAccountingContracts1.BankTransfers.Request.DeleteBankTransferIdHeaders,
-        _ request: XeroAccountingContracts1.BankTransfers.Request.DeleteBankTransferId
-    ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.BankTransfers {
-        try await self.contract.bankTransfers.delete(bankTransferId: self.bankTransferId, headers, request)
+    public func delete(status: String, idempotencyKey: String? = nil) async throws(Xero.Accounting.Failure) -> Xero.Accounting.BankTransfers {
+        try await self.contract.bankTransfers.delete(
+            bankTransferId: self.bankTransferId,
+            XeroAccountingContracts1.BankTransfers.Request.DeleteBankTransferIdHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.BankTransfers.Request.DeleteBankTransferId(status: status)
+        )
     }
 }

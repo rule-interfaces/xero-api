@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.ContactGroup {
@@ -16,10 +16,16 @@ extension Xero.Accounting.Path.ContactGroup {
 
 extension Xero.Accounting.Path.ContactGroup.Contacts {
     public func create(
-        _ headers: XeroAccountingContracts1.ContactGroups.Contacts.Request.CreateHeaders,
-        _ request: XeroAccountingContracts1.ContactGroups.Contacts.Request.Create
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        contacts: [Xero.Accounting.Contact]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Contacts {
-        try await self.contract.contactGroups.contacts.create(contactGroupId: self.contactGroupId, headers, request)
+        try await self.contract.contactGroups.contacts.create(
+            contactGroupId: self.contactGroupId,
+            XeroAccountingContracts1.ContactGroups.Contacts.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.ContactGroups.Contacts.Request.Create(pagination: pagination, warnings: warnings, contacts: contacts)
+        )
     }
 
     public func delete() async throws(Xero.Accounting.Failure) { try await self.contract.contactGroups.contacts.delete(contactGroupId: self.contactGroupId) }

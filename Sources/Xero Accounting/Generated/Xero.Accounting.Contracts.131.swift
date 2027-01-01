@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_2
+import Xero_Accounting_Contracts_2
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -19,10 +19,11 @@ extension Xero.Accounting.Path {
 extension Xero.Accounting.Path.RepeatingInvoice {
     public func get() async throws(Xero.Accounting.Failure) -> Xero.Accounting.RepeatingInvoices { try await self.contract.repeatingInvoices.get(repeatingInvoiceId: self.repeatingInvoiceId) }
 
-    public func update(
-        _ headers: XeroAccountingContracts2.RepeatingInvoices.Request.UpdateHeaders,
-        _ request: XeroAccountingContracts2.RepeatingInvoices.Request.Update
-    ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.RepeatingInvoices {
-        try await self.contract.repeatingInvoices.update(repeatingInvoiceId: self.repeatingInvoiceId, headers, request)
+    public func update(repeatingInvoices: [Xero.Accounting.RepeatingInvoice]? = nil, idempotencyKey: String? = nil) async throws(Xero.Accounting.Failure) -> Xero.Accounting.RepeatingInvoices {
+        try await self.contract.repeatingInvoices.update(
+            repeatingInvoiceId: self.repeatingInvoiceId,
+            XeroAccountingContracts2.RepeatingInvoices.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.RepeatingInvoices.Request.Update(repeatingInvoices: repeatingInvoices)
+        )
     }
 }

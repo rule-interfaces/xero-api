@@ -16,9 +16,13 @@ extension Xero.Bank.Feeds.Path.FeedConnections {
     }
 
     public func create(
-        _ headers: XeroBankFeedsContracts.API.FeedConnections.Request.CreateHeaders,
-        _ request: XeroBankFeedsContracts.API.FeedConnections.Request.Create
+        pagination: Xero.Bank.Feeds.Pagination? = nil,
+        items: [Xero.Bank.Feeds.FeedConnection]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Bank.Feeds.Failure) -> Xero.Bank.Feeds.FeedConnections {
-        try await self.contract.feedConnections.create(headers, request)
+        try await self.contract.feedConnections.create(
+            XeroBankFeedsContracts.API.FeedConnections.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroBankFeedsContracts.API.FeedConnections.Request.Create(pagination: pagination, items: items)
+        )
     }
 }

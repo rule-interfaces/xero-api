@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.Contact {
@@ -17,10 +17,11 @@ extension Xero.Accounting.Path.Contact {
 extension Xero.Accounting.Path.Contact.History {
     public func list() async throws(Xero.Accounting.Failure) -> Xero.Accounting.HistoryRecords { try await self.contract.contacts.history.list(contactId: self.contactId) }
 
-    public func create(
-        _ headers: XeroAccountingContracts1.Contacts.History.Request.CreateHeaders,
-        _ request: XeroAccountingContracts1.Contacts.History.Request.Create
-    ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.HistoryRecords {
-        try await self.contract.contacts.history.create(contactId: self.contactId, headers, request)
+    public func create(historyRecords: [Xero.Accounting.HistoryRecord]? = nil, idempotencyKey: String? = nil) async throws(Xero.Accounting.Failure) -> Xero.Accounting.HistoryRecords {
+        try await self.contract.contacts.history.create(
+            contactId: self.contactId,
+            XeroAccountingContracts1.Contacts.History.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.Contacts.History.Request.Create(historyRecords: historyRecords)
+        )
     }
 }

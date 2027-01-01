@@ -15,9 +15,25 @@ extension Xero.Payroll.UK.Path.Employee.PayTemplates {
 
 extension Xero.Payroll.UK.Path.Employee.PayTemplates.Earnings {
     public func create(
-        _ headers: XeroPayrollUKContracts.API.Employees.PayTemplates.Earnings.Request.CreateHeaders,
-        _ request: XeroPayrollUKContracts.API.Employees.PayTemplates.Earnings.Request.Create
+        payTemplateEarningId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        ratePerUnit: Double? = nil,
+        numberOfUnits: Double? = nil,
+        fixedAmount: Double? = nil,
+        earningsRateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        name: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.EarningsTemplateObject {
-        try await self.contract.employees.payTemplates.earnings.create(employeeId: self.employeeId, headers, request)
+        try await self.contract.employees.payTemplates.earnings.create(
+            employeeId: self.employeeId,
+            XeroPayrollUKContracts.API.Employees.PayTemplates.Earnings.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollUKContracts.API.Employees.PayTemplates.Earnings.Request.Create(
+                payTemplateEarningId: payTemplateEarningId,
+                ratePerUnit: ratePerUnit,
+                numberOfUnits: numberOfUnits,
+                fixedAmount: fixedAmount,
+                earningsRateId: earningsRateId,
+                name: name
+            )
+        )
     }
 }

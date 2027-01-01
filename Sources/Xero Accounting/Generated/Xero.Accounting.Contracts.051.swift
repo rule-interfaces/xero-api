@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_1
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -22,10 +22,17 @@ extension Xero.Accounting.Path.BankTransaction {
     }
 
     public func update(
-        _ query: XeroAccountingContracts1.BankTransactions.Request.UpdateQuery,
-        _ headers: XeroAccountingContracts1.BankTransactions.Request.UpdateHeaders,
-        _ request: XeroAccountingContracts1.BankTransactions.Request.Update
+        unitdp: Int64? = nil,
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        bankTransactions: [Xero.Accounting.BankTransaction]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.BankTransactions {
-        try await self.contract.bankTransactions.update(bankTransactionId: self.bankTransactionId, query, headers, request)
+        try await self.contract.bankTransactions.update(
+            bankTransactionId: self.bankTransactionId,
+            XeroAccountingContracts1.BankTransactions.Request.UpdateQuery(unitdp: unitdp),
+            XeroAccountingContracts1.BankTransactions.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.BankTransactions.Request.Update(pagination: pagination, warnings: warnings, bankTransactions: bankTransactions)
+        )
     }
 }

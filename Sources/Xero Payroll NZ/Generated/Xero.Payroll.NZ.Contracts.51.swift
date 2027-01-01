@@ -18,10 +18,27 @@ extension Xero.Payroll.NZ.Path.Employee.PayTemplates {
 
 extension Xero.Payroll.NZ.Path.Employee.PayTemplates.PayTemplateEarning {
     public func update(
-        _ headers: XeroPayrollNZContracts.API.Employees.PayTemplates.Earnings.Request.UpdateHeaders,
-        _ request: XeroPayrollNZContracts.API.Employees.PayTemplates.Earnings.Request.Update
+        payTemplateEarningId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        ratePerUnit: Double? = nil,
+        numberOfUnits: Double? = nil,
+        fixedAmount: Double? = nil,
+        earningsRateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        name: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.NZ.Failure) -> Xero.Payroll.NZ.EarningsTemplateObject {
-        try await self.contract.employees.payTemplates.earnings.update(employeeId: self.employeeId, payTemplateEarningId: self.payTemplateEarningId, headers, request)
+        try await self.contract.employees.payTemplates.earnings.update(
+            employeeId: self.employeeId,
+            payTemplateEarningId: self.payTemplateEarningId,
+            XeroPayrollNZContracts.API.Employees.PayTemplates.Earnings.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollNZContracts.API.Employees.PayTemplates.Earnings.Request.Update(
+                payTemplateEarningId: payTemplateEarningId,
+                ratePerUnit: ratePerUnit,
+                numberOfUnits: numberOfUnits,
+                fixedAmount: fixedAmount,
+                earningsRateId: earningsRateId,
+                name: name
+            )
+        )
     }
 
     public func delete() async throws(Xero.Payroll.NZ.Failure) -> Xero.Payroll.NZ.EarningsTemplateObject {

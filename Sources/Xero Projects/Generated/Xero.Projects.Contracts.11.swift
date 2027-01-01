@@ -45,9 +45,17 @@ extension Xero.Projects.Path.Project.Time {
     }
 
     public func create(
-        _ headers: XeroProjectsContracts.API.Projects.Time.Request.CreateHeaders,
-        _ request: XeroProjectsContracts.API.Projects.Time.Request.Create
+        userId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        taskId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        dateUtc: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        duration: Int64,
+        description: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Projects.Failure) -> Xero.Projects.TimeEntry {
-        try await self.contract.projects.time.create(projectId: self.projectId, headers, request)
+        try await self.contract.projects.time.create(
+            projectId: self.projectId,
+            XeroProjectsContracts.API.Projects.Time.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroProjectsContracts.API.Projects.Time.Request.Create(userId: userId, taskId: taskId, dateUtc: dateUtc, duration: duration, description: description)
+        )
     }
 }

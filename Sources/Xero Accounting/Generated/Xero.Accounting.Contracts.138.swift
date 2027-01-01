@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Xero_Accounting_Contracts_2
-public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
     public struct TrackingCategory: Sendable {
@@ -20,10 +19,26 @@ extension Xero.Accounting.Path.TrackingCategory {
     public func get() async throws(Xero.Accounting.Failure) -> Xero.Accounting.TrackingCategories { try await self.contract.trackingCategories.get(trackingCategoryId: self.trackingCategoryId) }
 
     public func update(
-        _ headers: XeroAccountingContracts2.TrackingCategories.Request.UpdateHeaders,
-        _ request: XeroAccountingContracts2.TrackingCategories.Request.Update
+        trackingCategoryId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        trackingOptionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        name: String? = nil,
+        option: String? = nil,
+        status: XeroAccountingContracts2.TrackingCategories.Request.Update.Status? = nil,
+        options: [Xero.Accounting.TrackingOption]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.TrackingCategories {
-        try await self.contract.trackingCategories.update(trackingCategoryId: self.trackingCategoryId, headers, request)
+        try await self.contract.trackingCategories.update(
+            trackingCategoryId: self.trackingCategoryId,
+            XeroAccountingContracts2.TrackingCategories.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.TrackingCategories.Request.Update(
+                trackingCategoryId: trackingCategoryId,
+                trackingOptionId: trackingOptionId,
+                name: name,
+                option: option,
+                status: status,
+                options: options
+            )
+        )
     }
 
     public func delete() async throws(Xero.Accounting.Failure) -> Xero.Accounting.TrackingCategories { try await self.contract.trackingCategories.delete(trackingCategoryId: self.trackingCategoryId) }

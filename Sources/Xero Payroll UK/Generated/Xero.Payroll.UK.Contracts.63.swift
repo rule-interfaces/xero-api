@@ -1,4 +1,5 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Xero_Payroll_UK_Types
 
@@ -22,10 +23,33 @@ extension Xero.Payroll.UK.Path.Employee.SalaryAndWagesStep {
     }
 
     public func update(
-        _ headers: XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.UpdateHeaders,
-        _ request: XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.Update
+        earningsRateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        numberOfUnitsPerWeek: Double,
+        effectiveFrom: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        annualSalary: Double,
+        status: XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.Update.Status,
+        paymentType: XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.Update.PaymentType,
+        salaryAndWagesId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        ratePerUnit: Double? = nil,
+        numberOfUnitsPerDay: Double? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.SalaryAndWageObject {
-        try await self.contract.employees.salaryAndWages.update(employeeId: self.employeeId, salaryAndWagesId: self.salaryAndWagesId, headers, request)
+        try await self.contract.employees.salaryAndWages.update(
+            employeeId: self.employeeId,
+            salaryAndWagesId: self.salaryAndWagesId,
+            XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.Update(
+                earningsRateId: earningsRateId,
+                numberOfUnitsPerWeek: numberOfUnitsPerWeek,
+                effectiveFrom: effectiveFrom,
+                annualSalary: annualSalary,
+                status: status,
+                paymentType: paymentType,
+                salaryAndWagesId: salaryAndWagesId,
+                ratePerUnit: ratePerUnit,
+                numberOfUnitsPerDay: numberOfUnitsPerDay
+            )
+        )
     }
 
     public func delete() async throws(Xero.Payroll.UK.Failure) { try await self.contract.employees.salaryAndWages.delete(employeeId: self.employeeId, salaryAndWagesId: self.salaryAndWagesId) }

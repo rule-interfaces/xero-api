@@ -1,4 +1,5 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Xero_Payroll_UK_Types
 
@@ -19,9 +20,31 @@ extension Xero.Payroll.UK.Path.Employee.SalaryAndWages {
     }
 
     public func create(
-        _ headers: XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.CreateHeaders,
-        _ request: XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.Create
+        earningsRateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        numberOfUnitsPerWeek: Double,
+        effectiveFrom: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        annualSalary: Double,
+        status: XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.Create.Status,
+        paymentType: XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.Create.PaymentType,
+        salaryAndWagesId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        ratePerUnit: Double? = nil,
+        numberOfUnitsPerDay: Double? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.SalaryAndWageObject {
-        try await self.contract.employees.salaryAndWages.create(employeeId: self.employeeId, headers, request)
+        try await self.contract.employees.salaryAndWages.create(
+            employeeId: self.employeeId,
+            XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollUKContracts.API.Employees.SalaryAndWages.Request.Create(
+                earningsRateId: earningsRateId,
+                numberOfUnitsPerWeek: numberOfUnitsPerWeek,
+                effectiveFrom: effectiveFrom,
+                annualSalary: annualSalary,
+                status: status,
+                paymentType: paymentType,
+                salaryAndWagesId: salaryAndWagesId,
+                ratePerUnit: ratePerUnit,
+                numberOfUnitsPerDay: numberOfUnitsPerDay
+            )
+        )
     }
 }

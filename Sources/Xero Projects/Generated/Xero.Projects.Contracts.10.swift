@@ -27,9 +27,16 @@ extension Xero.Projects.Path.Project.Tasks {
     }
 
     public func create(
-        _ headers: XeroProjectsContracts.API.Projects.Tasks.Request.CreateHeaders,
-        _ request: XeroProjectsContracts.API.Projects.Tasks.Request.Create
+        name: String,
+        rate: Xero.Projects.Amount,
+        chargeType: XeroProjectsContracts.API.Projects.Tasks.Request.Create.ChargeType,
+        estimateMinutes: Int64? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Projects.Failure) -> Xero.Projects.Task {
-        try await self.contract.projects.tasks.create(projectId: self.projectId, headers, request)
+        try await self.contract.projects.tasks.create(
+            projectId: self.projectId,
+            XeroProjectsContracts.API.Projects.Tasks.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroProjectsContracts.API.Projects.Tasks.Request.Create(name: name, rate: rate, chargeType: chargeType, estimateMinutes: estimateMinutes)
+        )
     }
 }

@@ -1,5 +1,4 @@
 public import Xero_Accounting_Contracts_1
-public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
     public struct Currencies: Sendable {
@@ -17,9 +16,13 @@ extension Xero.Accounting.Path.Currencies {
     }
 
     public func create(
-        _ headers: XeroAccountingContracts1.Currencies.Request.CreateHeaders,
-        _ request: XeroAccountingContracts1.Currencies.Request.Create
+        code: XeroAccountingContracts1.Currencies.Request.Create.Code? = nil,
+        description: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Currencies {
-        try await self.contract.currencies.create(headers, request)
+        try await self.contract.currencies.create(
+            XeroAccountingContracts1.Currencies.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.Currencies.Request.Create(code: code, description: description)
+        )
     }
 }

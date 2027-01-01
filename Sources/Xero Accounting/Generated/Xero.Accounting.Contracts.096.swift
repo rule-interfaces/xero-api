@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import Xero_Accounting_Contracts_2
+import Xero_Accounting_Contracts_2
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -18,9 +18,15 @@ extension Xero.Accounting.Path.ManualJournal {
     public func get() async throws(Xero.Accounting.Failure) -> Xero.Accounting.ManualJournals { try await self.contract.manualJournals.get(manualJournalId: self.manualJournalId) }
 
     public func update(
-        _ headers: XeroAccountingContracts2.ManualJournals.Request.UpdateHeaders,
-        _ request: XeroAccountingContracts2.ManualJournals.Request.Update
+        pagination: Xero.Accounting.Pagination? = nil,
+        warnings: [Xero.Accounting.ValidationError]? = nil,
+        manualJournals: [Xero.Accounting.ManualJournal]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.ManualJournals {
-        try await self.contract.manualJournals.update(manualJournalId: self.manualJournalId, headers, request)
+        try await self.contract.manualJournals.update(
+            manualJournalId: self.manualJournalId,
+            XeroAccountingContracts2.ManualJournals.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.ManualJournals.Request.Update(pagination: pagination, warnings: warnings, manualJournals: manualJournals)
+        )
     }
 }

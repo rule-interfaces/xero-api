@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Xero_Accounting_Contracts_2
-public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.TrackingCategory {
     public struct Options: Sendable {
@@ -16,9 +15,16 @@ extension Xero.Accounting.Path.TrackingCategory {
 
 extension Xero.Accounting.Path.TrackingCategory.Options {
     public func create(
-        _ headers: XeroAccountingContracts2.TrackingCategories.Options.Request.CreateHeaders,
-        _ request: XeroAccountingContracts2.TrackingCategories.Options.Request.Create
+        trackingOptionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        name: String? = nil,
+        status: XeroAccountingContracts2.TrackingCategories.Options.Request.Create.Status? = nil,
+        trackingCategoryId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.TrackingOptions {
-        try await self.contract.trackingCategories.options.create(trackingCategoryId: self.trackingCategoryId, headers, request)
+        try await self.contract.trackingCategories.options.create(
+            trackingCategoryId: self.trackingCategoryId,
+            XeroAccountingContracts2.TrackingCategories.Options.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.TrackingCategories.Options.Request.Create(trackingOptionId: trackingOptionId, name: name, status: status, trackingCategoryId: trackingCategoryId)
+        )
     }
 }

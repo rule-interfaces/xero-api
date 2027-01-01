@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_3339
 public import Xero_Accounting_Contracts_2
-public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path.Reports {
     public struct ProfitAndLoss: Sendable {

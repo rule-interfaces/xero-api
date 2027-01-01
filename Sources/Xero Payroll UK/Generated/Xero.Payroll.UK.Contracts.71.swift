@@ -1,4 +1,5 @@
 public import Coder
+public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import Xero_Payroll_UK_Types
 
@@ -15,9 +16,23 @@ extension Xero.Payroll.UK.Path.Timesheet {
 
 extension Xero.Payroll.UK.Path.Timesheet.Lines {
     public func create(
-        _ headers: XeroPayrollUKContracts.API.Timesheets.Lines.Request.CreateHeaders,
-        _ request: XeroPayrollUKContracts.API.Timesheets.Lines.Request.Create
+        date: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>,
+        earningsRateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        numberOfUnits: Double,
+        timesheetLineId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        trackingItemId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Payroll.UK.Failure) -> Xero.Payroll.UK.TimesheetLineObject {
-        try await self.contract.timesheets.lines.create(timesheetId: self.timesheetId, headers, request)
+        try await self.contract.timesheets.lines.create(
+            timesheetId: self.timesheetId,
+            XeroPayrollUKContracts.API.Timesheets.Lines.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroPayrollUKContracts.API.Timesheets.Lines.Request.Create(
+                date: date,
+                earningsRateId: earningsRateId,
+                numberOfUnits: numberOfUnits,
+                timesheetLineId: timesheetLineId,
+                trackingItemId: trackingItemId
+            )
+        )
     }
 }

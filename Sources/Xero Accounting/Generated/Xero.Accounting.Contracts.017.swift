@@ -1,4 +1,6 @@
-public import Xero_Accounting_Contracts_1
+public import Coder
+public import IETF_RFC_3339
+import Xero_Accounting_Contracts_1
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -13,25 +15,40 @@ extension Xero.Accounting.Path {
 
 extension Xero.Accounting.Path.Items {
     public func list(
-        _ query: XeroAccountingContracts1.Items.Request.ListQuery,
-        _ headers: XeroAccountingContracts1.Items.Request.ListHeaders
+        where: String? = nil,
+        order: String? = nil,
+        unitdp: Int64? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Items {
-        try await self.contract.items.list(query, headers)
+        try await self.contract.items.list(
+            XeroAccountingContracts1.Items.Request.ListQuery(where: `where`, order: order, unitdp: unitdp),
+            XeroAccountingContracts1.Items.Request.ListHeaders(ifModifiedSince: ifModifiedSince)
+        )
     }
 
     public func updateOrCreate(
-        _ query: XeroAccountingContracts1.Items.Request.UpdateOrCreateQuery,
-        _ headers: XeroAccountingContracts1.Items.Request.UpdateOrCreateHeaders,
-        _ request: XeroAccountingContracts1.Items.Request.UpdateOrCreate
+        summarizeErrors: Bool? = nil,
+        unitdp: Int64? = nil,
+        items: [Xero.Accounting.Item]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Items {
-        try await self.contract.items.updateOrCreate(query, headers, request)
+        try await self.contract.items.updateOrCreate(
+            XeroAccountingContracts1.Items.Request.UpdateOrCreateQuery(summarizeErrors: summarizeErrors, unitdp: unitdp),
+            XeroAccountingContracts1.Items.Request.UpdateOrCreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.Items.Request.UpdateOrCreate(items: items)
+        )
     }
 
     public func create(
-        _ query: XeroAccountingContracts1.Items.Request.CreateQuery,
-        _ headers: XeroAccountingContracts1.Items.Request.CreateHeaders,
-        _ request: XeroAccountingContracts1.Items.Request.Create
+        summarizeErrors: Bool? = nil,
+        unitdp: Int64? = nil,
+        items: [Xero.Accounting.Item]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Items {
-        try await self.contract.items.create(query, headers, request)
+        try await self.contract.items.create(
+            XeroAccountingContracts1.Items.Request.CreateQuery(summarizeErrors: summarizeErrors, unitdp: unitdp),
+            XeroAccountingContracts1.Items.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts1.Items.Request.Create(items: items)
+        )
     }
 }

@@ -1,4 +1,6 @@
-public import Xero_Accounting_Contracts_2
+public import Coder
+public import IETF_RFC_3339
+import Xero_Accounting_Contracts_2
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -12,10 +14,10 @@ extension Xero.Accounting.Path {
 }
 
 extension Xero.Accounting.Path.Users {
-    public func list(
-        _ query: XeroAccountingContracts2.Users.Request.ListQuery,
-        _ headers: XeroAccountingContracts2.Users.Request.ListHeaders
-    ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Users {
-        try await self.contract.users.list(query, headers)
+    public func list(where: String? = nil, order: String? = nil, ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Xero.Accounting.Failure) -> Xero.Accounting.Users {
+        try await self.contract.users.list(
+            XeroAccountingContracts2.Users.Request.ListQuery(where: `where`, order: order),
+            XeroAccountingContracts2.Users.Request.ListHeaders(ifModifiedSince: ifModifiedSince)
+        )
     }
 }

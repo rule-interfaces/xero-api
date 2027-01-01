@@ -1,4 +1,4 @@
-public import Xero_Accounting_Contracts_2
+import Xero_Accounting_Contracts_2
 public import Xero_Accounting_Types
 
 extension Xero.Accounting.Path {
@@ -13,9 +13,14 @@ extension Xero.Accounting.Path {
 
 extension Xero.Accounting.Path.Setup {
     public func create(
-        _ headers: XeroAccountingContracts2.Setup.Request.CreateHeaders,
-        _ request: XeroAccountingContracts2.Setup.Request.Create
+        conversionDate: Xero.Accounting.ConversionDate? = nil,
+        conversionBalances: [Xero.Accounting.ConversionBalances]? = nil,
+        accounts: [Xero.Accounting.Account]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Xero.Accounting.Failure) -> Xero.Accounting.ImportSummaryObject {
-        try await self.contract.setup.create(headers, request)
+        try await self.contract.setup.create(
+            XeroAccountingContracts2.Setup.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            XeroAccountingContracts2.Setup.Request.Create(conversionDate: conversionDate, conversionBalances: conversionBalances, accounts: accounts)
+        )
     }
 }
