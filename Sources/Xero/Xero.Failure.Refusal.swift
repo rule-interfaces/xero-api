@@ -39,13 +39,13 @@ extension Xero.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Xero.Failure.Explanation.coder.serialize(Xero.Failure.Explanation(code: code, reason: reason), into: &text)
+            text = try Xero.Failure.Explanation.coder.serialize(Xero.Failure.Explanation(code: code, reason: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
