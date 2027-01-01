@@ -118,7 +118,7 @@ extension XeroAccountingContracts1.BatchPayments.Request {
 }
 
 extension XeroAccountingContracts1.BatchPayments.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
@@ -128,7 +128,7 @@ extension XeroAccountingContracts1.BatchPayments.Request {
 }
 
 extension XeroAccountingContracts1.BatchPayments.Request {
-    public struct DeleteHeaders2: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders2: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -165,7 +165,7 @@ extension XeroAccountingContracts1.BatchPayments.Request {
 }
 
 extension XeroAccountingContracts1.BatchPayments.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -187,7 +187,7 @@ extension XeroAccountingContracts1.BatchPayments.Request {
 }
 
 extension XeroAccountingContracts1.BatchPayments.Request {
-    public struct DeleteBatchPaymentIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBatchPaymentIdHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

@@ -141,7 +141,7 @@ extension XeroPayrollUKContracts.API.Employees.Request {
 }
 
 extension XeroPayrollUKContracts.API.Employees.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -232,7 +232,7 @@ extension XeroPayrollUKContracts.API.Employees.Request {
 }
 
 extension XeroPayrollUKContracts.API.Employees.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -323,7 +323,7 @@ extension XeroPayrollUKContracts.API.Employees.Request {
 }
 
 extension XeroPayrollUKContracts.API.Employees.Request {
-    public struct EmploymentHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct EmploymentHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -366,7 +366,7 @@ extension XeroPayrollUKContracts.API.Employees.Request {
 }
 
 extension XeroPayrollUKContracts.API.Employees.Request {
-    public struct PaytemplateearningsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PaytemplateearningsHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

@@ -41,7 +41,7 @@ extension XeroBankFeedsContracts.API.FeedConnections.DeleteRequests {
 }
 
 extension XeroBankFeedsContracts.API.FeedConnections.DeleteRequests.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

@@ -123,7 +123,7 @@ extension XeroAccountingContracts1.Contacts.Attachments {
 }
 
 extension XeroAccountingContracts1.Contacts.Attachments.Request {
-    public struct GetContactIdAttachmentIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetContactIdAttachmentIdHeaders: Hashable, HTTP.Header.Record {
         public var contentType: String
 
         public init(contentType: String) {
@@ -133,7 +133,7 @@ extension XeroAccountingContracts1.Contacts.Attachments.Request {
 }
 
 extension XeroAccountingContracts1.Contacts.Attachments.Request {
-    public struct GetContactIdFileNameHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetContactIdFileNameHeaders: Hashable, HTTP.Header.Record {
         public var contentType: String
 
         public init(contentType: String) {
@@ -143,7 +143,7 @@ extension XeroAccountingContracts1.Contacts.Attachments.Request {
 }
 
 extension XeroAccountingContracts1.Contacts.Attachments.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -153,7 +153,7 @@ extension XeroAccountingContracts1.Contacts.Attachments.Request {
 }
 
 extension XeroAccountingContracts1.Contacts.Attachments.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

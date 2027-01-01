@@ -86,7 +86,7 @@ extension XeroPayrollAUContracts.API.PayrollCalendars.Request {
 }
 
 extension XeroPayrollAUContracts.API.PayrollCalendars.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
@@ -96,7 +96,7 @@ extension XeroPayrollAUContracts.API.PayrollCalendars.Request {
 }
 
 extension XeroPayrollAUContracts.API.PayrollCalendars.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

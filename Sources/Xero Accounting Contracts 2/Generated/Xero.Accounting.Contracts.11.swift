@@ -82,7 +82,7 @@ extension XeroAccountingContracts2.Overpayments.Request {
 }
 
 extension XeroAccountingContracts2.Overpayments.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {

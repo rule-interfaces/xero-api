@@ -135,7 +135,7 @@ extension XeroFilesContracts.API.Files.Request {
 }
 
 extension XeroFilesContracts.API.Files.Request {
-    public struct CreateHeaders2: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders2: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -161,7 +161,7 @@ extension XeroFilesContracts.API.Files.Request {
 }
 
 extension XeroFilesContracts.API.Files.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -213,7 +213,7 @@ extension XeroFilesContracts.API.Files.Request {
 }
 
 extension XeroFilesContracts.API.Files.Request {
-    public struct CreateFolderIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateFolderIdHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

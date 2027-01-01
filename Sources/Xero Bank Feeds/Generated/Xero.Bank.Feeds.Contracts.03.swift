@@ -83,7 +83,7 @@ extension XeroBankFeedsContracts.API.Statements.Request {
 }
 
 extension XeroBankFeedsContracts.API.Statements.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xeroApplicationId: String?
         public var xeroUserId: String?
 
@@ -95,7 +95,7 @@ extension XeroBankFeedsContracts.API.Statements.Request {
 }
 
 extension XeroBankFeedsContracts.API.Statements.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

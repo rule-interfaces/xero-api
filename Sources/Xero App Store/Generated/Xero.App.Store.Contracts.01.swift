@@ -76,7 +76,7 @@ extension XeroAppStoreContracts.API.Subscriptions.Items.UsageRecords {
 }
 
 extension XeroAppStoreContracts.API.Subscriptions.Items.UsageRecords.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -99,7 +99,7 @@ extension XeroAppStoreContracts.API.Subscriptions.Items.UsageRecords.Request {
 }
 
 extension XeroAppStoreContracts.API.Subscriptions.Items.UsageRecords.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

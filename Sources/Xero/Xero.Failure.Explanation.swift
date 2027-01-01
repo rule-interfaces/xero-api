@@ -6,7 +6,7 @@ import Product_Macro
 extension Xero.Failure {
     @Coded(keys: .snake, nulls: .omitted)
     @Memberwise
-    @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Explanation: JSON.Coded, Hashable {
         @Named("Type")
         public var kind: String? = nil
         public var type: String?

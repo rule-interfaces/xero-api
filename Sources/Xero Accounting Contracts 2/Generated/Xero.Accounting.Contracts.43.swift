@@ -88,7 +88,7 @@ extension XeroAccountingContracts2.TaxRates.Request {
 }
 
 extension XeroAccountingContracts2.TaxRates.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -110,7 +110,7 @@ extension XeroAccountingContracts2.TaxRates.Request {
 }
 
 extension XeroAccountingContracts2.TaxRates.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

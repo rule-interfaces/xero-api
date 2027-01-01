@@ -123,7 +123,7 @@ extension XeroAccountingContracts2.Payments.Request {
 }
 
 extension XeroAccountingContracts2.Payments.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
@@ -133,7 +133,7 @@ extension XeroAccountingContracts2.Payments.Request {
 }
 
 extension XeroAccountingContracts2.Payments.Request {
-    public struct CreateHeaders2: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders2: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -282,7 +282,7 @@ extension XeroAccountingContracts2.Payments.Request {
 }
 
 extension XeroAccountingContracts2.Payments.Request {
-    public struct CreateQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateQueryHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -309,7 +309,7 @@ extension XeroAccountingContracts2.Payments.Request {
 }
 
 extension XeroAccountingContracts2.Payments.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

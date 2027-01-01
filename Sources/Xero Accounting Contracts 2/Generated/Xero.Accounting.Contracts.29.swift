@@ -123,7 +123,7 @@ extension XeroAccountingContracts2.RepeatingInvoices.Attachments {
 }
 
 extension XeroAccountingContracts2.RepeatingInvoices.Attachments.Request {
-    public struct GetRepeatingInvoiceIdAttachmentIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetRepeatingInvoiceIdAttachmentIdHeaders: Hashable, HTTP.Header.Record {
         public var contentType: String
 
         public init(contentType: String) {
@@ -133,7 +133,7 @@ extension XeroAccountingContracts2.RepeatingInvoices.Attachments.Request {
 }
 
 extension XeroAccountingContracts2.RepeatingInvoices.Attachments.Request {
-    public struct GetRepeatingInvoiceIdFileNameHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetRepeatingInvoiceIdFileNameHeaders: Hashable, HTTP.Header.Record {
         public var contentType: String
 
         public init(contentType: String) {
@@ -143,7 +143,7 @@ extension XeroAccountingContracts2.RepeatingInvoices.Attachments.Request {
 }
 
 extension XeroAccountingContracts2.RepeatingInvoices.Attachments.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -153,7 +153,7 @@ extension XeroAccountingContracts2.RepeatingInvoices.Attachments.Request {
 }
 
 extension XeroAccountingContracts2.RepeatingInvoices.Attachments.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

@@ -59,7 +59,7 @@ extension XeroPayrollAUContracts.API.LeaveApplications.V2.Request {
 }
 
 extension XeroPayrollAUContracts.API.LeaveApplications.V2.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(ifModifiedSince: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {

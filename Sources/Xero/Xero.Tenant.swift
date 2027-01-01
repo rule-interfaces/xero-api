@@ -1,7 +1,7 @@
 public import IETF_RFC_9110
 
 extension Xero {
-    @frozen public struct Tenant: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Tenant: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {
