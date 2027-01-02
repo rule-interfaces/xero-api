@@ -6,7 +6,7 @@
     import Xero_Webhooks_Types
 
     extension Allocations {
-        static let sample: [Byte] = "1".utf8.map(Byte.init(bitPattern:))
+        static let sample: [Byte] = [Byte](utf8: "1")
 
         @Test
         func `Alternatives of a text`() {

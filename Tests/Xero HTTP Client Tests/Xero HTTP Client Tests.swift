@@ -29,7 +29,7 @@
         }
 
         private static func text(_ request: HTTP.Router.Request) -> Swift.String {
-            Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            Swift::String(decoding: request.content ?? [], as: UTF8.self)
         }
 
         @Test
